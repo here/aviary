@@ -1,0 +1,15 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S1,19.23,20.0,7.72,2.474,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S2,22.05,22.11,4.07,1.496,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S3,22.17,22.17,4.06,1.502,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S4,20.87,20.87,5.87,2.04,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S5,25.68,25.68,4.61,1.971,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,S6,27.2,27.2,4.85,2.199,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,northbound,corridor,22.48,22.71,31.18,11.682,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S1,19.58,19.58,7.58,2.474,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S2,21.07,21.56,4.26,1.496,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S3,19.65,20.08,4.59,1.502,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S4,20.91,20.91,5.85,2.04,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S5,23.62,23.62,5.01,1.971,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,S6,27.57,27.57,4.78,2.199,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,southbound,corridor,21.85,21.99,32.07,11.682,1.0,0.0,2,tomtom_traffic_flow

@@ -1,0 +1,6 @@
+corridor_id,hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time_min,length_mi,n_trips,source,feed_version
+olympic,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,28,eastbound,S1,11.67,4.15,0.808,1,gtfs_realtime_observed,
+olympic,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,28,eastbound,S4,8.13,6.97,0.944,1,gtfs_realtime_observed,
+olympic,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,28,westbound,S1,17.07,2.84,0.808,1,gtfs_realtime_observed,
+olympic,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,28,westbound,S2,11.16,5.36,0.997,1,gtfs_realtime_observed,
+olympic,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,28,westbound,S4,12.35,4.59,0.944,1,gtfs_realtime_observed,

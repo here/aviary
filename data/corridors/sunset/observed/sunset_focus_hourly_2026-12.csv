@@ -1,0 +1,4 @@
+corridor_id,focus_id,hour_start_utc,hour_start_local,route,direction,length_mi,n_trips,median_s,p20_s,p80_s,speed_mph_median
+sunset,F1,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,2,eastbound,0.38,1,128.0,128.0,128.0,10.69
+sunset,F1a,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,2,eastbound,0.2,1,67.5,67.5,67.5,10.67
+sunset,F1b,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,2,eastbound,0.18,1,60.5,60.5,60.5,10.71

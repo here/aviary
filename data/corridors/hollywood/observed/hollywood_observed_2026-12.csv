@@ -1,0 +1,11 @@
+corridor_id,hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time_min,length_mi,n_trips,source,feed_version
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,180,eastbound,S2,11.88,1.21,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,180,eastbound,S3,14.52,3.14,0.759,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,180,eastbound,S4,13.28,4.54,1.004,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,180,westbound,S3,15.16,3.0,0.759,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,eastbound,S1,8.35,4.91,0.684,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,eastbound,S2,7.04,2.05,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,westbound,S1,6.02,6.82,0.684,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,westbound,S2,14.8,0.97,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,westbound,S3,14.68,3.1,0.759,1,gtfs_realtime_observed,
+hollywood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,217,westbound,S4,13.74,4.38,1.004,1,gtfs_realtime_observed,

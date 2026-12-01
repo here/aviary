@@ -1,0 +1,4 @@
+corridor_id,focus_id,entered_utc,entered_local,route,direction,vehicle_id,trip_id,seconds,speed_mph,length_mi
+sunset,F1,2026-12-01T08:17:59Z,2026-12-01T00:17:59-0800,2,eastbound,6016,10002011502327-JUNE26,128.0,10.69,0.38
+sunset,F1a,2026-12-01T08:17:59Z,2026-12-01T00:17:59-0800,2,eastbound,6016,10002011502327-JUNE26,67.5,10.66,0.2
+sunset,F1b,2026-12-01T08:19:07Z,2026-12-01T00:19:07-0800,2,eastbound,6016,10002011502327-JUNE26,60.5,10.71,0.18

@@ -1,0 +1,5 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+olympic,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S2,,,,0.997,0.498,0.0,1,here_traffic_flow
+olympic,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S3,24.85,24.85,1.83,0.758,0.879,0.0,1,here_traffic_flow
+olympic,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S1,,,,0.808,0.02,0.0,1,here_traffic_flow
+olympic,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S2,29.83,26.72,2.01,0.997,0.502,0.0,1,here_traffic_flow

@@ -1,0 +1,2 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+pico,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S3,20.24,22.14,1.97,0.664,0.982,0.0,1,here_traffic_flow

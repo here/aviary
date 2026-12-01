@@ -1,0 +1,7 @@
+corridor_id,hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time_min,length_mi,n_trips,source,feed_version
+pico,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,30,eastbound,S1,20.12,2.95,0.989,1,gtfs_realtime_observed,
+pico,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,30,eastbound,S2,15.65,3.81,0.994,1,gtfs_realtime_observed,
+pico,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,30,westbound,S1,20.29,2.92,0.989,1,gtfs_realtime_observed,
+pico,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,30,westbound,S2,19.83,3.01,0.994,1,gtfs_realtime_observed,
+pico,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,30,westbound,S3,8.43,4.73,0.664,1,gtfs_realtime_observed,
+pico,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,30,eastbound,S3,11.73,3.4,0.664,1,gtfs_realtime_observed,

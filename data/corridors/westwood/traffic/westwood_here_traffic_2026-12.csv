@@ -1,0 +1,4 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+westwood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,northbound,S1,,,,0.379,0.246,0.0,1,here_traffic_flow
+westwood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,northbound,S2,28.58,26.1,1.41,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,northbound,S3,,,,0.552,0.081,0.0,1,here_traffic_flow

@@ -1,0 +1,10 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S1,25.11,25.3,2.41,1.01,0.968,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S2,28.54,28.38,1.61,0.765,0.718,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S3,30.2,28.91,2.99,1.504,1.0,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S4,29.79,29.75,1.5,0.744,1.0,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S5,30.35,30.86,1.75,0.887,0.999,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S6,,,,0.497,0.02,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S4,26.1,27.34,1.71,0.744,0.973,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S5,,,,0.887,0.159,0.0,1,here_traffic_flow
+sunset,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S6,,,,0.497,0.453,0.0,1,here_traffic_flow

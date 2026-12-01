@@ -1,0 +1,9 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S1,15.54,17.4,2.64,0.684,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S2,18.02,18.02,0.8,0.24,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S3,22.85,24.22,1.99,0.759,0.994,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,S4,26.1,26.1,2.31,1.004,0.509,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,eastbound,corridor,20.82,21.95,7.74,2.687,0.876,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S1,18.02,18.02,2.28,0.684,0.998,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S3,23.13,23.08,1.97,0.759,0.992,0.0,1,here_traffic_flow
+hollywood,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S4,20.95,23.9,2.87,1.004,1.0,0.0,1,here_traffic_flow

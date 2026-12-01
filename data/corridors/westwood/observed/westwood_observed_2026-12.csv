@@ -1,0 +1,7 @@
+corridor_id,hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time_min,length_mi,n_trips,source,feed_version
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,northbound,S1,5.88,3.87,0.379,1,gtfs_realtime_observed,
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,northbound,S2,22.07,1.82,0.671,1,gtfs_realtime_observed,
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,northbound,S3,14.2,2.33,0.552,1,gtfs_realtime_observed,
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,southbound,S1,7.12,3.19,0.379,1,gtfs_realtime_observed,
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,southbound,S2,19.86,2.03,0.671,1,gtfs_realtime_observed,
+westwood,2026-12-01T08:00:00Z,2026-12-01T00:00:00-0800,233,southbound,S3,14.56,2.27,0.552,1,gtfs_realtime_observed,

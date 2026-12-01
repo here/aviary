@@ -56,3 +56,17 @@ vermont,2026-12-01T18:00:00Z,2026-12-01T10:00:00-0800,southbound,S3,17.01,23.49,
 vermont,2026-12-01T18:00:00Z,2026-12-01T10:00:00-0800,southbound,S4,,,,2.04,0.261,0.0,1,here_traffic_flow
 vermont,2026-12-01T18:00:00Z,2026-12-01T10:00:00-0800,southbound,S5,,,,1.971,0.498,0.0,1,here_traffic_flow
 vermont,2026-12-01T18:00:00Z,2026-12-01T10:00:00-0800,southbound,S6,21.64,28.99,6.1,2.199,0.562,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S1,16.53,21.68,8.98,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S2,14.4,23.27,6.23,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S3,18.16,23.53,4.96,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S4,17.63,23.59,6.94,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S5,20.74,28.81,5.7,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,S6,28.76,29.9,4.59,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,northbound,corridor,18.74,24.82,37.41,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S1,16.03,23.48,9.26,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S2,15.17,25.23,5.92,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S3,17.04,23.81,5.29,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S4,20.08,25.21,6.1,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S5,19.65,28.94,6.02,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,S6,25.0,29.95,5.28,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-01T19:00:00Z,2026-12-01T11:00:00-0800,southbound,corridor,18.52,25.95,37.86,11.682,1.0,0.0,1,here_traffic_flow

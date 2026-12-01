@@ -2,3 +2,7 @@ corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_
 pico,2026-12-01T09:00:00Z,2026-12-01T01:00:00-0800,westbound,S3,20.24,22.14,1.97,0.664,0.982,0.0,1,here_traffic_flow
 pico,2026-12-01T10:00:00Z,2026-12-01T02:00:00-0800,eastbound,S1,27.34,27.96,2.17,0.989,0.515,0.0,1,here_traffic_flow
 pico,2026-12-01T10:00:00Z,2026-12-01T02:00:00-0800,westbound,S1,25.48,27.34,2.33,0.989,0.515,0.0,1,here_traffic_flow
+pico,2026-12-01T15:00:00Z,2026-12-01T07:00:00-0800,eastbound,S1,27.61,27.66,2.15,0.989,1.0,0.0,1,here_traffic_flow
+pico,2026-12-01T15:00:00Z,2026-12-01T07:00:00-0800,eastbound,S2,,,,0.994,0.009,0.0,1,here_traffic_flow
+pico,2026-12-01T15:00:00Z,2026-12-01T07:00:00-0800,westbound,S2,21.11,23.58,2.82,0.994,0.99,0.0,1,here_traffic_flow
+pico,2026-12-01T15:00:00Z,2026-12-01T07:00:00-0800,westbound,S3,19.37,22.12,2.06,0.664,1.0,0.0,1,here_traffic_flow

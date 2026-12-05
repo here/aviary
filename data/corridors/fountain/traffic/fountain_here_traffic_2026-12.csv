@@ -187,3 +187,6 @@ fountain,2026-12-05T01:00:00Z,2026-12-04T17:00:00-0800,eastbound,S3,,,,0.976,0.3
 fountain,2026-12-05T01:00:00Z,2026-12-04T17:00:00-0800,eastbound,S6,,,,1.016,0.485,0.0,1,here_traffic_flow
 fountain,2026-12-05T01:00:00Z,2026-12-04T17:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2026-12-05T01:00:00Z,2026-12-04T17:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow
+fountain,2026-12-05T03:00:00Z,2026-12-04T19:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2026-12-05T03:00:00Z,2026-12-04T19:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2026-12-05T03:00:00Z,2026-12-04T19:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow

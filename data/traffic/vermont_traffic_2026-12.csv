@@ -1595,3 +1595,17 @@ vermont,2026-12-06T01:00:00Z,2026-12-05T17:00:00-0800,southbound,S4,12.32,20.86,
 vermont,2026-12-06T01:00:00Z,2026-12-05T17:00:00-0800,southbound,S5,17.76,23.84,6.66,1.971,1.0,0.0,4,tomtom_traffic_flow
 vermont,2026-12-06T01:00:00Z,2026-12-05T17:00:00-0800,southbound,S6,24.22,28.15,5.45,2.199,1.0,0.0,4,tomtom_traffic_flow
 vermont,2026-12-06T01:00:00Z,2026-12-05T17:00:00-0800,southbound,corridor,12.37,22.03,56.65,11.682,1.0,0.0,4,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S1,10.57,19.5,14.04,2.474,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S2,10.02,20.91,8.95,1.496,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S3,9.1,18.68,9.9,1.502,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S4,14.34,21.48,8.53,2.04,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S5,19.75,25.56,5.99,1.971,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,S6,19.84,26.42,6.65,2.199,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,northbound,corridor,12.96,21.87,54.07,11.682,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S1,9.37,18.96,15.85,2.474,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S2,9.3,21.76,9.65,1.496,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S3,11.56,19.96,7.8,1.502,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S4,12.7,21.51,9.64,2.04,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S5,16.0,24.17,7.39,1.971,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,S6,24.83,27.5,5.31,2.199,1.0,0.0,2,tomtom_traffic_flow
+vermont,2026-12-06T02:00:00Z,2026-12-05T18:00:00-0800,southbound,corridor,12.6,22.01,55.64,11.682,1.0,0.0,2,tomtom_traffic_flow

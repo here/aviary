@@ -828,12 +828,12 @@ function renderDeaths() {
   if (n) tiles.push(["United States", `${fmt(n.killed / daysIn(n.year))}<small>a day</small>`,
     `${fmt(n.killed)} people killed in ${n.year} (NHTSA ${n.kind})` + (n0 ? `; ${fmt(n0.killed)} in ${n0.year} (final), about ${fmt(n0.killed / daysIn(n0.year))} a day` : "")]);
   const thisYear = la[la.length - 1], last = la[la.length - 2];
-  if (last) tiles.push([`City of Los Angeles, ${last.year}`, `${fmt(last.killed)}<small>killed</small>`,
+  if (last) tiles.push([`City of Los Angeles`, `${fmt(last.killed)}<small>killed in ${last.year}</small>`,
     `${(last.killed / daysIn(last.year)).toFixed(2)} a day: nearly one person every day`]);
   if (thisYear) {
     const through = new Date(thisYear.through + "T12:00:00Z"), start = new Date(Date.UTC(thisYear.year, 0, 1));
     const days = Math.round((through - start) / 864e5) + 1, rate = thisYear.killed / days;
-    tiles.push([`Los Angeles, ${thisYear.year} so far`, `${fmt(thisYear.killed)}<small>killed</small>`,
+    tiles.push([`City of Los Angeles`, `${fmt(thisYear.killed)}<small>killed in ${thisYear.year} so far</small>`,
       `through ${thisYear.through}: ${rate.toFixed(2)} a day, on pace for about ${fmt(rate * daysIn(thisYear.year))} (late reports still arriving)`]);
   }
   $("#deaths-stats").innerHTML = `<p class="stats-head"><b>Traffic deaths</b></p>` +

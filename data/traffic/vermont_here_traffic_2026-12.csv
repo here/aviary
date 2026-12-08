@@ -1491,3 +1491,17 @@ vermont,2026-12-08T07:00:00Z,2026-12-07T23:00:00-0800,southbound,S4,20.79,25.22,
 vermont,2026-12-08T07:00:00Z,2026-12-07T23:00:00-0800,southbound,S5,28.4,28.62,4.16,1.971,1.0,0.0,1,here_traffic_flow
 vermont,2026-12-08T07:00:00Z,2026-12-07T23:00:00-0800,southbound,S6,28.83,29.97,4.58,2.199,1.0,0.0,1,here_traffic_flow
 vermont,2026-12-08T07:00:00Z,2026-12-07T23:00:00-0800,southbound,corridor,23.07,25.88,30.39,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S1,20.98,21.61,7.08,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S2,26.01,23.27,3.45,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S3,21.41,23.59,4.21,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S4,21.93,23.76,5.58,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S5,29.51,28.89,4.01,1.971,0.734,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,S6,30.19,30.06,4.37,2.199,0.975,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,northbound,corridor,24.43,24.87,28.7,11.682,0.952,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S1,18.52,23.51,8.02,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S2,24.54,24.81,3.66,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S3,23.54,24.12,3.83,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S4,23.21,24.95,5.27,2.04,0.753,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S5,28.85,28.85,4.1,1.971,0.745,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,S6,31.37,29.97,4.21,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-08T09:00:00Z,2026-12-08T01:00:00-0800,southbound,corridor,24.1,25.89,29.08,11.682,0.916,0.0,1,here_traffic_flow

@@ -297,7 +297,7 @@ code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: va
 
   <section class="panel" id="projects">
     <h2>Los Angeles street safety projects</h2>
-    <p>The redesigns this page tracks. Dates and status come from agency updates and news coverage; follow the links for the official details.</p>
+    <p>Street redesigns in the Los Angeles area. Dates and status come from agency updates and news coverage; follow the links for the official details.</p>
     <div class="tablewrap"><table class="plain">
       <thead><tr><th>Project</th><th>Where</th><th>Agency</th><th>Status</th></tr></thead>
       <tbody>
@@ -310,11 +310,13 @@ code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: va
         <tr><td><a href="https://ladotlivablestreets.org/projects/sunset" target="_blank" rel="noopener">Sunset East: Sunset Boulevard and Cesar Chavez Avenue</a></td><td>Fountain Av to Alameda St (Phase 1: Douglas St to Alameda St)</td><td>LADOT</td><td>Design shared fall 2026, final spring 2027; bike and bus lane construction late 2027</td></tr>
         <tr class="group"><th colspan="4">Pico Bl</th></tr>
         <tr><td><a href="https://ladotlivablestreets.org/projects/pico" target="_blank" rel="noopener">Pico Boulevard Safety and Mobility Project</a></td><td>Pico Bl, Crenshaw Bl to Figueroa St (Metro line 30 is measured from Crenshaw Bl to Bonnie Brae St)</td><td>LADOT</td><td>Construction expected to begin late 2026, in phases over about a year</td></tr>
-        <tr><td>Olympic Bl (control street)</td><td>Olympic Bl, Crenshaw Bl to Figueroa St, parallel to the Pico project with the same cross-street sections; Metro line 28</td><td>None (untreated)</td><td>Tracked for comparison with Pico Bl before and after construction</td></tr>
+        <tr><td>Olympic Bl (control street)</td><td>Olympic Bl, Crenshaw Bl to Figueroa St, parallel to the Pico project with the same cross-street sections; Metro line 28</td><td>LA Metro</td><td>Tracked for comparison with Pico Bl. Metro’s <a href="https://www.metro.net/projects/metro-net-olympicbl/" target="_blank" rel="noopener">Bus Priority Lanes Transit Improvements</a> are in planning.</td></tr>
         <tr class="group"><th colspan="4">Westwood Bl</th></tr>
         <tr><td><a href="https://ladotlivablestreets.org/projects/westwood" target="_blank" rel="noopener">Westwood Boulevard Safety and Mobility Project</a></td><td>Westwood Bl between UCLA and the Metro E Line: 2.2 mi of protected bike lanes, 1.1 mi of bus lanes with boarding platforms, safer crossings (Metro lines 761 and 233 measured Le Conte Av to Santa Monica Bl; traffic only south of there)</td><td>LADOT</td><td>Planning and design; engagement phase 2 fall 2026, design final winter 2026, construction phase 1 (curb ramps) spring 2027</td></tr>
         <tr class="group"><th colspan="4">Fountain Av (no bus data yet)</th></tr>
         <tr><td><a href="https://engage.weho.org/fountain" target="_blank" rel="noopener">Fountain Avenue Streetscape Project</a></td><td>Fountain Av, La Cienega Bl to La Brea Av</td><td>City of West Hollywood</td><td>Phase 1 approved September 2025; construction expected late 2026 to early 2027</td></tr>
+        <tr class="group"><th colspan="4">Sepulveda Blvd</th></tr>
+        <tr><td><a href="https://www.culvercity.gov/Services/Parking-Streets-Transportation/Sepulveda-Connects" target="_blank" rel="noopener">Sepulveda Connects</a></td><td>Sepulveda Blvd</td><td>City of Culver City</td><td>More details pending</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -782,6 +784,7 @@ function renderProject() {
     `<h2 class="street-title">${esc(C.street)}</h2>` +
     (best ? `<div class="project-maps">${fig(best, true)}</div>` : "") +
     (p.url ? `<p class="project-head"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> · ${esc(p.owner)} · project page ↗</p>` : "") +
+    (p.related_links || []).map(l => `<p class="project-head"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.owner ? " · " + esc(l.owner) : ""}</p>`).join("") +
     (p.description || []).map(d => `<p class="project-desc">${esc(d)}</p>`).join("") +
     (rest.length ? `<div class="project-maps">${rest.map(mp => fig(mp)).join("")}</div>` : "");
 }

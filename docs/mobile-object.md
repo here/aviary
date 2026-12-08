@@ -102,6 +102,23 @@ Three tables, stored as GeoParquet (yearly) and CSV (monthly), as the rest of th
 Queries that span modes and time (for example "every leg through Sunset and Hyperion between 5 and 7 pm") run well in
 **MobilityDB** (PostgreSQL with temporal point types), or in DuckDB over the GeoParquet files.
 
+### Polylines
+
+A polyline is an ordered list of vertices. Straight segments connect consecutive vertices to describe a street,
+route or track. A leg’s geometry can be derived from its positions ordered by `t`. Keep the timed positions for
+calculating speed and dwell time, including when consecutive samples share the same coordinates. Aviary already stores
+corridor geometry as arrays of `[lon, lat]` pairs. [Corridor geometry code](../pipeline/polyline.py)
+
+For compact transfer, Google’s encoded polyline rounds coordinates to a fixed precision and stores successive
+coordinate differences as a string. Record the encoding and precision so the consumer can decode it correctly.
+Aviary uses HERE’s distinct Flexible Polyline format for traffic corridor requests.
+[The Polyline Algorithm by Dirag Biswas](https://diragb.dev/blog/polyline-algorithm/) · [Aviary’s HERE encoder](../worker/flexpolyline.js)
+
+For interactive track editing, cross-linked doubly linked lists can represent vertices and segments explicitly.
+Once the relevant nodes are located, an editor can insert or remove a vertex by updating adjacent links and can
+attach attributes such as elevation to vertices and speed to segments.
+[Polyline Data Structure Idea by Mark Thomas](https://medium.com/marktech/polyline-data-structure-idea-313c26e3c311)
+
 ### How this project's existing data fits
 
 | Data | Fits as |

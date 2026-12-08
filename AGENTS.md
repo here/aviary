@@ -8,7 +8,7 @@ of a session, add a short summary to `meta/status/` (see [`meta/README.md`](meta
 ## Project in one paragraph
 
 A demo for the CoMotion LA conference: hourly bus speeds on Los Angeles streets being redesigned (Vermont Av,
-Hollywood Bl, Sunset Bl / Cesar Chavez Av, Pico Bl with Olympic Bl as its untreated control, Westwood Bl; Fountain Av tracked without bus data), as a time-series page plus an
+Hollywood Bl, Sunset Bl / Cesar Chavez Av, Pico Bl with Olympic Bl as its comparison street, Westwood Bl; Fountain Av tracked without bus data), as a time-series page plus an
 archive in standard formats (Parquet, CSV, Frictionless data package, OMF MDS 2.0 telemetry). The long series is
 *scheduled* speed rebuilt from LA Metro's GTFS git history (Vermont since 2016, the others since 2018). Measured
 speed comes from bus GPS collected every minute since November 2026 (LA Metro's public feed and Swiftly), so each
@@ -44,6 +44,8 @@ stretch over time** (delays, collisions by severity and by who was involved), de
 | Item | State |
 |---|---|
 | Site | Live at `https://aviary.herebox.org` (Cloudflare Worker with static assets) and `https://here.github.io/aviary/` (Pages, Source = GitHub Actions). Archive under `/data/`, package at `/datapackage.json`, street definitions at `/corridors/` |
+| also.here alias | The also.here Worker has a local route for Aviary’s page and static archive at `/lax/`. Cloudflare deployment is pending. |
+| Sepulveda Blvd | Culver City's Sepulveda Connects appears in the street projects table. Project details are pending (roadmap C16). |
 | Street links | `https://aviary.herebox.org/#<id>` opens the page on that street (`vermont`, `hollywood`, `sunset`, `pico`, `olympic`, `westwood`, `fountain`), ahead of the saved choice, and follows later hash changes. Picking a street rewrites the hash (the address bar is a shareable link); menu links scroll without changing it. Query strings are not used: an old `?street=<id>` link is rewritten to `#<id>` on load. The Silver Lake dashboard's "Sunset Blvd East" page links to `#sunset` (since 2026-11-24). No page element may have an id equal to a street id |
 | Silver Lake NC dashboard | `https://aviary.herebox.org/slnc/` is a pass-through to its GitHub Pages site (`here/lax-slnc-transpo`, 311 requests, transit map, key streets; data refreshed daily by that repo). The Worker's `fetch` handles `/slnc` (redirect) and `/slnc/*` (proxy, 5-minute cache, GET/HEAD only; GitHub Pages redirects such as `/slnc/transit` to `/slnc/transit/` are returned to the browser with `Location` kept under `/slnc/`, never followed inside the Worker, or relative links break) before the static assets; `run_worker_first` in `wrangler.jsonc` lists those paths. Nothing from that site is stored in this repository or in `_site/` |
 | Bus collector | Worker `aviary-vermont-speeds`, every minute: Metro websocket (lines 204, 754, 2, 4) into R2 `raw/` (7-day expiry); Swiftly vehicle positions every minute and trip updates every 15 minutes into `swiftly/` (no expiry). Status: `/api/status`, `/api/swiftly` |
@@ -68,7 +70,7 @@ Corridor caveats: Fountain Av's road diet is the City of West Hollywood's projec
 not LADOT's, and LADOT DASH runs on the Hollywood part of Fountain; `corridors/fountain.json` coordinates are
 approximate. The Hollywood corridor ends at Vermont Av, short of Hillhurst Av. The Pico corridor ends at Bonnie Brae St,
 where line 30 leaves Pico, 0.6 mi short of the project's east end at Figueroa St ([`docs/projects/pico-bl.md`](docs/projects/pico-bl.md)). `corridors/olympic.json` is a
-control street, not a project (`control_for: pico`, line 28, same cross streets); `short_name` sets its picker label. `corridors/westwood.json` runs north to south (`ends`: North, South); Metro buses
+comparison street (`control_for: pico`, line 28, same cross streets). Metro’s planned Bus Priority Lanes Transit Improvements overlap this stretch, so reassess Olympic as a control when the lanes are implemented. The `short_name` sets its picker label. `corridors/westwood.json` runs north to south (`ends`: North, South); Metro buses
 cover only Le Conte Av to Santa Monica Bl, and the rest is Big Blue Bus, not collected ([`docs/projects/westwood-bl.md`](docs/projects/westwood-bl.md)). Research notes in `docs/projects/`
 come from search-result summaries; verify before quoting.
 

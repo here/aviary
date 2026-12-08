@@ -65,8 +65,12 @@ Facts about programmes, prices and terms are from search summaries (2026-11-18);
 | C11 | Big Blue Bus feeds for Westwood south of Santa Monica Bl (needs its host on the allowlist and a collector change) | later |
 | C12 | Control streets for every project | waiting (until 2026-11-26). Review Olympic against Pico (bus GPS and TomTom per section, direction, hour): does it track Pico before construction, and is the data complete? If yes, add one parallel untreated street per project with the same cross streets. Candidates: Vermont → Normandie or Western; Hollywood → Franklin or Santa Monica Bl; Sunset / Cesar Chavez → Beverly Bl / 1st St; Westwood → Sepulveda or Overland; Fountain → Santa Monica Bl or Romaine St. Prefer Metro service; check the tile cost in [`docs/FREE_TIERS.md`](FREE_TIERS.md). If not, record why and choose differently (a matched stretch of the same street, or several averaged controls) |
 | C13 | Improve HERE coverage on Fountain Av (~8%) and Westwood Village (~25%) | next. Cheapest first: (1) fix Fountain's path (C2) and widen its HERE radius (40 m now); (2) keep links with confidence 0.7 or lower in a separate flagged column if that is where the gaps are; (3) request `functionalClasses` 4 and 5; (4) last resort: HERE `deepCoverage`, billed separately |
+| C16 | Fill in project details for Sepulveda Blvd ([Sepulveda Connects](https://www.culvercity.gov/Services/Parking-Streets-Transportation/Sepulveda-Connects)), including project limits, design and timeline | pending details |
+| C17 | Add Burbank’s Chandler bike corridor to the project list. Confirm the official project name, limits, status and city link. | to do |
 
 ## D. Operations
+
+The [also.here Worker route](https://also.here/lax/) for Aviary’s page and static archive is implemented in the also.here repository. Production deployment is pending Cloudflare authentication.
 
 | # | Task | Status |
 |---|---|---|
@@ -105,4 +109,8 @@ points and storage design are in [`docs/INCIDENTS.md`](INCIDENTS.md); the source
 | 2026-11-19 | Pico Bl (C6) with Olympic Bl as its control (C7); Westwood Bl (C10); free-tier record ([`docs/FREE_TIERS.md`](FREE_TIERS.md)); HERE flow with the corridor filter, rolled up and shown dashed beside TomTom; HERE documentation MCP server; street-strip alignment fix; social links |
 | 2026-11-23 | Silver Lake NC dashboard served at `/slnc/` by proxying `here.github.io/lax-slnc-transpo` (Worker `fetch`, `wrangler.jsonc` `run_worker_first`) |
 | 2026-11-24 | Street links use the hash only (`/#sunset`); old `?street=<id>` links (the Silver Lake dashboard's Sunset Blvd East page) are rewritten to `#<id>` on load |
+| 2026-11-26 | Listed Sepulveda Blvd in the site's street projects table and README with the official Culver City link (C16) |
+| 2026-11-30 | Documented polyline geometry, encoding and track editing in [the mobile-object storage design](mobile-object.md#polylines) |
+| 2026-12-02 | Added LADOT’s Dodger Stadium Transportation Study below the Sunset East project link |
+| 2026-12-03 | Linked Metro’s Bus Priority Lanes Transit Improvements from Olympic Bl and documented the implication for its use as a Pico comparison street |
 | moved | C3 collisions → E1 |

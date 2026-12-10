@@ -1769,6 +1769,16 @@ westwood,2026-12-08T22:00:00Z,2026-12-08T14:00:00-0800,southbound,S2,11.51,21.09
 westwood,2026-12-08T22:00:00Z,2026-12-08T14:00:00-0800,southbound,S3,13.5,23.73,2.45,0.552,1.0,0.0,2,tomtom_traffic_flow
 westwood,2026-12-08T22:00:00Z,2026-12-08T14:00:00-0800,southbound,S4,15.71,23.34,2.01,0.526,1.0,0.0,2,tomtom_traffic_flow
 westwood,2026-12-08T22:00:00Z,2026-12-08T14:00:00-0800,southbound,corridor,10.02,18.2,12.74,2.128,0.954,0.0,1,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,northbound,S1,9.51,14.58,2.39,0.379,0.79,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,northbound,S2,11.41,21.32,3.53,0.671,1.0,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,northbound,S3,10.6,21.0,3.12,0.552,1.0,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,northbound,S4,4.72,18.0,6.69,0.526,0.927,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,northbound,corridor,8.12,18.83,15.73,2.128,0.929,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,southbound,S1,4.05,13.36,5.61,0.379,0.511,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,southbound,S2,9.36,21.99,4.3,0.671,1.0,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,southbound,S3,10.28,23.18,3.22,0.552,1.0,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,southbound,S4,14.78,22.17,2.14,0.526,1.0,0.0,4,tomtom_traffic_flow
+westwood,2026-12-08T23:00:00Z,2026-12-08T15:00:00-0800,southbound,corridor,8.06,19.18,15.84,2.128,0.944,0.0,2,tomtom_traffic_flow
 westwood,2026-12-09T00:00:00Z,2026-12-08T16:00:00-0800,northbound,S1,9.28,14.03,2.45,0.379,0.898,0.0,4,tomtom_traffic_flow
 westwood,2026-12-09T00:00:00Z,2026-12-08T16:00:00-0800,northbound,S2,11.6,22.43,3.47,0.671,1.0,0.0,4,tomtom_traffic_flow
 westwood,2026-12-09T00:00:00Z,2026-12-08T16:00:00-0800,northbound,S3,10.74,21.83,3.08,0.552,1.0,0.0,4,tomtom_traffic_flow

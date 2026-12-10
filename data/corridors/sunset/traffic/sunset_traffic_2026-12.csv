@@ -3191,3 +3191,17 @@ sunset,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S4,15.71,22.44,2.
 sunset,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S5,21.19,28.53,2.51,0.887,1.0,0.0,4,tomtom_traffic_flow
 sunset,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S6,9.49,18.27,3.14,0.497,0.759,0.0,4,tomtom_traffic_flow
 sunset,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,corridor,13.96,22.27,23.24,5.407,0.96,0.0,4,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S1,13.93,23.0,4.35,1.01,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S2,9.69,16.71,4.74,0.765,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S3,11.62,27.02,7.77,1.504,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S4,18.73,24.08,2.38,0.744,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S5,18.49,28.31,2.88,0.887,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,S6,22.14,24.16,1.35,0.497,0.759,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,eastbound,corridor,13.83,23.7,23.46,5.407,0.96,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S1,12.61,20.33,4.81,1.01,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S2,10.51,15.19,4.37,0.765,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S3,14.97,25.9,6.03,1.504,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S4,13.39,21.17,3.33,0.744,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S5,20.61,28.46,2.58,0.887,1.0,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,S6,12.59,18.94,2.37,0.497,0.759,0.0,2,tomtom_traffic_flow
+sunset,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,westbound,corridor,13.81,21.57,23.49,5.407,0.96,0.0,2,tomtom_traffic_flow

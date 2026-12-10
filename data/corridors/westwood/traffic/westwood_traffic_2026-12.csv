@@ -2211,3 +2211,13 @@ westwood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,southbound,S2,12.13,21.66
 westwood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,southbound,S3,14.3,24.56,2.32,0.552,1.0,0.0,4,tomtom_traffic_flow
 westwood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,southbound,S4,19.93,23.18,1.58,0.526,1.0,0.0,4,tomtom_traffic_flow
 westwood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,southbound,corridor,11.4,19.1,11.2,2.128,0.954,0.0,3,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,northbound,S1,7.66,14.24,2.97,0.379,0.852,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,northbound,S2,13.07,21.23,3.08,0.671,1.0,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,northbound,S3,11.94,21.27,2.77,0.552,1.0,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,northbound,S4,10.33,18.54,3.05,0.526,0.927,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,northbound,corridor,10.75,18.91,11.88,2.128,0.945,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,southbound,S1,6.41,10.01,3.55,0.379,0.623,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,southbound,S2,12.43,23.01,3.24,0.671,1.0,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,southbound,S3,13.73,24.41,2.41,0.552,1.0,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,southbound,S4,14.97,21.62,2.11,0.526,1.0,0.0,2,tomtom_traffic_flow
+westwood,2026-12-10T20:00:00Z,2026-12-10T12:00:00-0800,southbound,corridor,11.5,18.54,11.1,2.128,1.0,0.0,1,tomtom_traffic_flow

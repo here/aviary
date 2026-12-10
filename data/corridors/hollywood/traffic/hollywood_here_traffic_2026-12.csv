@@ -1491,3 +1491,13 @@ hollywood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S2,9.32,15.53,
 hollywood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S3,15.25,23.0,2.99,0.759,1.0,0.0,1,here_traffic_flow
 hollywood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,S4,16.36,23.9,3.68,1.004,1.0,0.0,1,here_traffic_flow
 hollywood,2026-12-10T19:00:00Z,2026-12-10T11:00:00-0800,westbound,corridor,13.83,20.82,11.66,2.687,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,eastbound,S1,10.57,17.39,3.88,0.684,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,eastbound,S2,10.88,18.38,1.32,0.24,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,eastbound,S3,13.86,24.21,3.29,0.759,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,eastbound,S4,14.14,26.13,4.26,1.004,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,eastbound,corridor,12.64,22.0,12.75,2.687,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,westbound,S1,11.39,17.65,3.6,0.684,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,westbound,S2,8.08,15.53,1.78,0.24,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,westbound,S3,13.62,23.0,3.34,0.759,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,westbound,S4,14.28,23.9,4.22,1.004,1.0,0.0,1,here_traffic_flow
+hollywood,2026-12-10T21:00:00Z,2026-12-10T13:00:00-0800,westbound,corridor,12.45,20.8,12.95,2.687,1.0,0.0,1,here_traffic_flow

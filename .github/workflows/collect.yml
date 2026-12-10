@@ -43,22 +43,27 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
+      - name: Fix the UTC download and export dates for this run
+        run: |
+          today=$(date -u +%F)
+          yesterday=$(date -u -d "$today yesterday" +%F)
+          echo "TODAY_UTC=$today" >> "$GITHUB_ENV"
+          echo "YESTERDAY_UTC=$yesterday" >> "$GITHUB_ENV"
+
       - name: Download pings recorded by the Cloudflare Worker
         if: env.AWS_ACCESS_KEY_ID != ''
         run: |
-          for day in "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
+          for day in "$TODAY_UTC" "$YESTERDAY_UTC"; do
             aws s3 sync "s3://$R2_BUCKET/raw/$day/" "run/raw/$day/" --only-show-errors \
-              --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
-              || echo "::warning::R2 download failed for $day; continuing with what was fetched"
+              --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
           done
 
       - name: Download and convert Swiftly snapshots
         if: env.AWS_ACCESS_KEY_ID != ''
         run: |
-          for day in "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
+          for day in "$TODAY_UTC" "$YESTERDAY_UTC"; do
             aws s3 sync "s3://$R2_BUCKET/swiftly/vp/$day/" "run/swiftly/vp/$day/" --only-show-errors \
-              --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
-              || echo "::warning::R2 download failed for $day; continuing with what was fetched"
+              --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
           done
           if [ -d run/swiftly/vp ]; then
             python pipeline/swiftly_to_pings.py --in run/swiftly/vp --out run/raw/swiftly
@@ -67,7 +72,7 @@ jobs:
       - name: Download TomTom and HERE traffic and incidents, and roll them up
         if: env.AWS_ACCESS_KEY_ID != ''
         run: |
-          for day in "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
+          for day in "$TODAY_UTC" "$YESTERDAY_UTC"; do
             aws s3 sync "s3://$R2_BUCKET/traffic/tomtom/$day/" "run/traffic/tomtom/$day/" --only-show-errors \
               --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
               || echo "::warning::R2 download failed for $day; continuing with what was fetched"
@@ -76,7 +81,7 @@ jobs:
             python pipeline/build_traffic.py --raw run/traffic/tomtom
           fi
           # HERE flow (every 90 minutes, one file per street), a cross-check on TomTom
-          for day in "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
+          for day in "$TODAY_UTC" "$YESTERDAY_UTC"; do
             aws s3 sync "s3://$R2_BUCKET/traffic/here/$day/" "run/traffic/here/$day/" --only-show-errors \
               --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
               || echo "::warning::R2 download failed for $day; continuing with what was fetched"
@@ -85,7 +90,7 @@ jobs:
             python pipeline/build_traffic.py --provider here --raw run/traffic/here || echo "HERE roll-up failed"
           fi
           # TomTom incidents (every 20 minutes, one box over all streets)
-          for day in "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
+          for day in "$TODAY_UTC" "$YESTERDAY_UTC"; do
             aws s3 sync "s3://$R2_BUCKET/traffic/incidents/$day/" "run/traffic/incidents/$day/" --only-show-errors \
               --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
               || echo "::warning::R2 download failed for $day; continuing with what was fetched"
@@ -107,7 +112,12 @@ jobs:
       - name: Roll up to hourly speeds
         run: |
           if [ -n "$(find run/raw -name 'vehicle_positions_*' 2>/dev/null | head -1)" ]; then
-            python pipeline/build_observed.py --raw run/raw --out data/observed --export run/export
+            if [ -n "$AWS_ACCESS_KEY_ID" ]; then
+              python pipeline/build_observed.py --raw run/raw --out data/observed --export run/export \
+                --export-day "$YESTERDAY_UTC" --export-day "$TODAY_UTC"
+            else
+              python pipeline/build_observed.py --raw run/raw --out data/observed --export run/export
+            fi
             for corridor in corridors/*.json; do
               python pipeline/build_observed_corridor.py --corridor "$corridor" --raw run/raw || echo "no pings for $corridor"
             done

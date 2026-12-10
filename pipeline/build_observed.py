@@ -17,6 +17,7 @@ speed of a section is total distance / total time, so signal and stop dwell
 are included, which is what a rider experiences.
 """
 import argparse
+import datetime as dt
 import glob
 import gzip
 import json
@@ -93,7 +94,7 @@ def hourly(df: pd.DataFrame) -> pd.DataFrame:
               "travel_time_min", "length_mi", "n_trips", "source", "feed_version"]].sort_values(keys)
 
 
-def export_daily(df: pd.DataFrame, out_dir: pathlib.Path) -> None:
+def export_daily(df: pd.DataFrame, out_dir: pathlib.Path, days: set[str] | None = None) -> None:
     """Write de-duplicated raw pings and MDS 2.0 Telemetry, one file per UTC day.
 
     MDS: https://github.com/openmobilityfoundation/mobility-data-specification
@@ -102,6 +103,8 @@ def export_daily(df: pd.DataFrame, out_dir: pathlib.Path) -> None:
     uid = lambda *parts: str(uuid.uuid5(MDS_NAMESPACE, "/".join(map(str, parts))))
     provider = uid("LACMTA")
     df = df.assign(day=pd.to_datetime(df.ts, unit="s", utc=True).dt.strftime("%Y-%m-%d"))
+    if days is not None:
+        df = df[df.day.isin(days)]
     for day, g in df.groupby("day"):
         items = []
         for r in g.itertuples():
@@ -142,12 +145,17 @@ if __name__ == "__main__":
     ap.add_argument("--raw", type=pathlib.Path, default=pathlib.Path("data/raw"), help="searched recursively")
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/observed"))
     ap.add_argument("--export", type=pathlib.Path, help="also write daily raw + MDS telemetry files here")
+    ap.add_argument("--export-day", type=dt.date.fromisoformat, action="append",
+                    help="UTC date to export, repeat for multiple days (default: all dates in the input)")
     a = ap.parse_args()
+    if a.export_day and not a.export:
+        ap.error("--export-day requires --export")
     pings = load(a.raw)
     if pings.empty:
         raise SystemExit("no pings found")
     h = hourly(pings)
     write_monthly(h, a.out)
     if a.export:
-        export_daily(pings, a.export)
+        days = {day.isoformat() for day in a.export_day} if a.export_day else None
+        export_daily(pings, a.export, days)
     print(f"{len(pings):,} pings -> {len(h):,} hourly rows")

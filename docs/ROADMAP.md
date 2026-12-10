@@ -6,16 +6,17 @@ The single list of open work. [`AGENTS.md`](../AGENTS.md) describes how the syst
 Status values: **in progress**, **next** (ready to start), **waiting** (on the owner, a date or data), **later**,
 **dropped**. Finished items move to "Done" at the bottom with their date.
 
-Last updated: 2026-11-19.
+Last updated: 2026-12-10.
 
 ## Up next (short list)
 
-1. **E1** Collisions from CCRS (top-level requirement: incidents on every stretch, over time; design in
+1. **D10** Make failures visible after cleanup (deferred). Flag stale archives and report Worker deploy failures separately from Pages.
+2. **E1** Collisions from CCRS (top-level requirement: incidents on every stretch, over time; design in
    [`docs/INCIDENTS.md`](INCIDENTS.md)). E2 live incidents started 2026-11-19.
-2. **C12** Review Olympic Bl against Pico Bl on **2026-11-26**, then decide on control streets for every project.
-3. **C2 / C13** Fix Fountain Av's path and improve HERE coverage on Fountain Av and Westwood Village.
-4. **E5** Delay columns in the traffic files.
-5. **B2** Swiftly storage plan, due before February 2027 (R2's 10 GB free tier).
+3. **C12** Review Olympic Bl against Pico Bl and shortlist a second comparison street because Metro plans bus lanes on Olympic.
+4. **C2 / C13** Fix Fountain Av's path and improve HERE coverage on Fountain Av and Westwood Village.
+5. **E5** Delay columns in the traffic files.
+6. **B2** Swiftly storage plan, due before February 2027 (R2's 10 GB free tier).
 
 ## A. Traffic data for other vehicles
 
@@ -63,19 +64,23 @@ Facts about programmes, prices and terms are from search summaries (2026-11-18);
 | C8 | Traffic-only section for Pico, Bonnie Brae St to Figueroa St (line 30 detours via Olympic), skipped by the bus roll-ups | next |
 | C9 | Pico against Olympic difference-in-differences on the page once construction starts | later |
 | C11 | Big Blue Bus feeds for Westwood south of Santa Monica Bl (needs its host on the allowlist and a collector change) | later |
-| C12 | Control streets for every project | waiting (until 2026-11-26). Review Olympic against Pico (bus GPS and TomTom per section, direction, hour): does it track Pico before construction, and is the data complete? If yes, add one parallel untreated street per project with the same cross streets. Candidates: Vermont → Normandie or Western; Hollywood → Franklin or Santa Monica Bl; Sunset / Cesar Chavez → Beverly Bl / 1st St; Westwood → Sepulveda or Overland; Fountain → Santa Monica Bl or Romaine St. Prefer Metro service; check the tile cost in [`docs/FREE_TIERS.md`](FREE_TIERS.md). If not, record why and choose differently (a matched stretch of the same street, or several averaged controls) |
+| C12 | Control streets for every project | next. Metro plans bus priority lanes on Olympic, so shortlist a second comparison street. Review Olympic against Pico (bus GPS and TomTom per section, direction, hour): does it track Pico before construction, and is the data complete? If yes, add one parallel untreated street per project with the same cross streets. Candidates: Vermont → Normandie or Western; Hollywood → Franklin or Santa Monica Bl; Sunset / Cesar Chavez → Beverly Bl / 1st St; Westwood → Sepulveda or Overland; Fountain → Santa Monica Bl or Romaine St. Prefer Metro service; check the tile cost in [`docs/FREE_TIERS.md`](FREE_TIERS.md). If not, record why and choose differently (a matched stretch of the same street, or several averaged controls) |
 | C13 | Improve HERE coverage on Fountain Av (~8%) and Westwood Village (~25%) | next. Cheapest first: (1) fix Fountain's path (C2) and widen its HERE radius (40 m now); (2) keep links with confidence 0.7 or lower in a separate flagged column if that is where the gaps are; (3) request `functionalClasses` 4 and 5; (4) last resort: HERE `deepCoverage`, billed separately |
 | C16 | Fill in project details for Sepulveda Blvd ([Sepulveda Connects](https://www.culvercity.gov/Services/Parking-Streets-Transportation/Sepulveda-Connects)), including project limits, design and timeline | pending details |
 | C17 | Add Burbank’s Chandler bike corridor to the project list. Confirm the official project name, limits, status and city link. | to do |
 
 ## D. Operations
 
-The [also.here Worker route](https://also.here/lax/) for Aviary’s page and static archive is implemented in the also.here repository. Production deployment is pending Cloudflare authentication.
+The [also.here Worker route](https://also.here/lax/) for Aviary’s page and static archive is implemented in the also.here repository. Verified serving Aviary on Dec 10.
 
 | # | Task | Status |
 |---|---|---|
 | D0 | Free-tier usage ([`docs/FREE_TIERS.md`](FREE_TIERS.md)). Owner: check the TomTom dashboard usage counter and whether a payment method is attached (and the same for HERE) | ongoing |
 | D1 | Scheduled runs are unreliable: from 2026-11-20 17:00 to 2026-11-22 00:30 UTC GitHub ran "Collect and roll up" only 6 times instead of about 31 (gaps of 4 to 8 hours). No data is lost while gaps stay under the two-day download window (R2 raw/ keeps 7 days), but the page goes stale | ongoing; see D6 |
+| D7 | Restore GitHub Actions credentials for R2 S3 exports and Wrangler deployment | **done (2026-12-10)**. Replaced the Wrangler token and the matching R2 S3 pair. Verified [R2 exports](https://github.com/here/aviary/actions/runs/48498184790), [collector deploys](https://github.com/here/aviary/actions/runs/48498189578), and the [site Worker deploy](https://github.com/here/aviary/actions/runs/48499416485). |
+| D8 | Protect and repair daily R2 exports. The two-UTC-day snapshot download can include a few prior-day vehicle timestamps and the upload overwrites that older day’s full file. Dec 3–6 and Dec 8 raw daily files each held only 23–40 pings on Dec 10. Restrict routine exports to the intended UTC days, rebuild affected raw and MDS files. Verify archive coverage before replacing objects. Raw Metro snapshots expire after seven days. | **done (2026-12-10)**. The [guarded collection run](https://github.com/here/aviary/actions/runs/48500621967) uploaded successfully. Rebuilt and verified the raw and MDS pairs for Dec 3–6 and Dec 8 across all 24 UTC hours. The earliest Dec 3 hours depend on retained Swiftly snapshots because Metro minute files had expired. See D11 for older dates. |
+| D10 | Surface R2 download failures and stale or incomplete archives. Report Cloudflare site deploy failures independently of Pages status. | deferred until after cleanup, first in Up next |
+| D11 | Audit daily exports before Dec 3. Raw daily objects from Nov 17 through Dec 2 are also very small. Check the retained Swiftly snapshots and document where the expired Metro minute files limit reconstruction. | deferred until re-prioritized |
 | D6 | Trigger "Collect and roll up" hourly from the traffic Worker's cron (minute 25, `workflow_dispatch` via the GitHub API) | **done (2026-11-22)**: first dispatch at 10:25 UTC returned 204 and started run 11; GitHub's own schedule stays as a backup. Token `GH_DISPATCH_TOKEN` expires on the date the owner chose: renew it then |
 | D2 | GBFS: expiry or compaction for `gbfs/` | later |
 | D3 | Lime GBFS feed (404) | later |
@@ -113,4 +118,5 @@ points and storage design are in [`docs/INCIDENTS.md`](INCIDENTS.md); the source
 | 2026-11-30 | Documented polyline geometry, encoding and track editing in [the mobile-object storage design](mobile-object.md#polylines) |
 | 2026-12-02 | Added LADOT’s Dodger Stadium Transportation Study below the Sunset East project link |
 | 2026-12-03 | Linked Metro’s Bus Priority Lanes Transit Improvements from Olympic Bl and documented the implication for its use as a Pico comparison street |
+| 2026-12-10 | D9: Replayed Dec 8 at 23:00 UTC from retained Metro, Swiftly and TomTom snapshots. Restored 76 bus-speed rows, 78 TomTom rows, and 42 Sunset traversals with six hourly summaries. Verified all affected CSVs and chart data on Cloudflare and GitHub Pages ([deploy](https://github.com/here/aviary/actions/runs/48503558801)). |
 | moved | C3 collisions → E1 |

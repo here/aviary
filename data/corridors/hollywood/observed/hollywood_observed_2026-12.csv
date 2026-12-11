@@ -3281,5 +3281,7 @@ hollywood,2026-12-11T09:00:00Z,2026-12-11T01:00:00-0800,217,westbound,S1,6.0,6.8
 hollywood,2026-12-11T09:00:00Z,2026-12-11T01:00:00-0800,217,westbound,S2,14.12,1.02,0.24,1,gtfs_realtime_observed,
 hollywood,2026-12-11T09:00:00Z,2026-12-11T01:00:00-0800,217,westbound,S3,11.2,4.07,0.759,1,gtfs_realtime_observed,
 hollywood,2026-12-11T09:00:00Z,2026-12-11T01:00:00-0800,217,westbound,S4,13.65,4.41,1.004,1,gtfs_realtime_observed,
+hollywood,2026-12-11T10:00:00Z,2026-12-11T02:00:00-0800,180,eastbound,S2,4.89,2.94,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-11T10:00:00Z,2026-12-11T02:00:00-0800,180,eastbound,S3,17.5,2.6,0.759,1,gtfs_realtime_observed,
 hollywood,2026-12-11T10:00:00Z,2026-12-11T02:00:00-0800,180,westbound,S3,18.31,2.49,0.759,1,gtfs_realtime_observed,
 hollywood,2026-12-11T10:00:00Z,2026-12-11T02:00:00-0800,180,westbound,S4,18.42,3.27,1.004,1,gtfs_realtime_observed,

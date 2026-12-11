@@ -502,3 +502,6 @@ fountain,2026-12-11T04:00:00Z,2026-12-10T20:00:00-0800,westbound,S6,,,,1.016,0.0
 fountain,2026-12-11T06:00:00Z,2026-12-10T22:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2026-12-11T06:00:00Z,2026-12-10T22:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2026-12-11T06:00:00Z,2026-12-10T22:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow
+fountain,2026-12-11T07:00:00Z,2026-12-10T23:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2026-12-11T07:00:00Z,2026-12-10T23:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2026-12-11T07:00:00Z,2026-12-10T23:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow

@@ -1692,3 +1692,6 @@ pico,2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,30,eastbound,S3,14.64,2.72,0.
 pico,2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,30,westbound,S1,15.11,3.93,0.989,1,gtfs_realtime_observed,
 pico,2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,30,westbound,S2,14.9,4.0,0.994,1,gtfs_realtime_observed,
 pico,2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,30,westbound,S3,13.55,2.94,0.664,1,gtfs_realtime_observed,
+pico,2026-12-13T09:00:00Z,2026-12-13T01:00:00-0800,30,westbound,S1,17.05,3.48,0.989,1,gtfs_realtime_observed,
+pico,2026-12-13T09:00:00Z,2026-12-13T01:00:00-0800,30,westbound,S2,14.08,4.24,0.994,1,gtfs_realtime_observed,
+pico,2026-12-13T09:00:00Z,2026-12-13T01:00:00-0800,30,westbound,S3,8.9,4.48,0.664,1,gtfs_realtime_observed,

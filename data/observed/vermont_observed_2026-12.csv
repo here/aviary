@@ -6697,5 +6697,7 @@ hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time
 2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,northbound,S1,10.58,14.04,2.474,1,gtfs_realtime_observed,
 2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,northbound,S2,9.65,9.3,1.496,1,gtfs_realtime_observed,
 2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,northbound,S4,9.26,13.22,2.04,1,gtfs_realtime_observed,
-2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,southbound,S2,9.15,9.81,1.496,1,gtfs_realtime_observed,
+2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,southbound,S1,9.91,14.98,2.474,2,gtfs_realtime_observed,
+2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,southbound,S2,9.1,9.86,1.496,2,gtfs_realtime_observed,
 2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,southbound,S3,11.8,7.64,1.502,1,gtfs_realtime_observed,
+2026-12-13T08:00:00Z,2026-12-13T00:00:00-0800,204,southbound,S4,17.64,6.94,2.04,1,gtfs_realtime_observed,

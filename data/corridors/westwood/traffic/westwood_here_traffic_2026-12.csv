@@ -1477,3 +1477,11 @@ westwood,2026-12-13T03:00:00Z,2026-12-12T19:00:00-0800,southbound,S1,,,,0.379,0.
 westwood,2026-12-13T03:00:00Z,2026-12-12T19:00:00-0800,southbound,S2,14.35,26.48,2.81,0.671,1.0,0.0,1,here_traffic_flow
 westwood,2026-12-13T03:00:00Z,2026-12-12T19:00:00-0800,southbound,S3,16.13,26.68,2.05,0.552,1.0,0.0,1,here_traffic_flow
 westwood,2026-12-13T03:00:00Z,2026-12-12T19:00:00-0800,southbound,S4,18.6,24.81,1.7,0.526,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,northbound,S1,,,,0.379,0.246,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,northbound,S2,15.79,27.14,2.55,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,northbound,S3,15.91,26.05,2.08,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,northbound,S4,6.25,25.99,5.05,0.526,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,southbound,S1,,,,0.379,0.252,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,southbound,S2,13.87,26.43,2.9,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,southbound,S3,16.09,26.77,2.06,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2026-12-13T04:00:00Z,2026-12-12T20:00:00-0800,southbound,S4,20.84,24.46,1.51,0.526,1.0,0.0,1,here_traffic_flow

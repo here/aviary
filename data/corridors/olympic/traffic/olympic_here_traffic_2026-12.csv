@@ -1834,3 +1834,13 @@ olympic,2026-12-12T22:00:00Z,2026-12-12T14:00:00-0800,westbound,S2,15.61,27.06,3
 olympic,2026-12-12T22:00:00Z,2026-12-12T14:00:00-0800,westbound,S3,18.59,25.0,2.45,0.758,0.999,0.0,1,here_traffic_flow
 olympic,2026-12-12T22:00:00Z,2026-12-12T14:00:00-0800,westbound,S4,16.75,23.47,3.38,0.944,1.0,0.0,1,here_traffic_flow
 olympic,2026-12-12T22:00:00Z,2026-12-12T14:00:00-0800,westbound,corridor,18.0,26.35,11.69,3.507,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,eastbound,S1,19.29,29.08,2.51,0.808,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,eastbound,S2,15.54,28.37,3.85,0.997,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,eastbound,S3,15.24,24.82,2.98,0.758,0.999,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,eastbound,S4,14.33,24.82,3.95,0.944,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,eastbound,corridor,15.82,26.67,13.3,3.507,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,westbound,S1,25.64,31.5,1.89,0.808,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,westbound,S2,15.07,26.71,3.97,0.997,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,westbound,S3,19.7,25.42,2.31,0.758,0.999,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,westbound,S4,17.58,25.97,3.22,0.944,1.0,0.0,1,here_traffic_flow
+olympic,2026-12-13T00:00:00Z,2026-12-12T16:00:00-0800,westbound,corridor,18.47,27.16,11.39,3.507,1.0,0.0,1,here_traffic_flow

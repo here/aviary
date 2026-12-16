@@ -2126,3 +2126,7 @@ westwood,2026-12-16T17:00:00Z,2026-12-16T09:00:00-0800,761,northbound,S3,9.39,3.
 westwood,2026-12-16T17:00:00Z,2026-12-16T09:00:00-0800,761,southbound,S1,5.95,3.82,0.379,4,gtfs_realtime_observed,
 westwood,2026-12-16T17:00:00Z,2026-12-16T09:00:00-0800,761,southbound,S2,16.21,2.48,0.671,5,gtfs_realtime_observed,
 westwood,2026-12-16T17:00:00Z,2026-12-16T09:00:00-0800,761,southbound,S3,14.22,2.33,0.552,4,gtfs_realtime_observed,
+westwood,2026-12-16T18:00:00Z,2026-12-16T10:00:00-0800,761,northbound,S3,7.22,4.59,0.552,1,gtfs_realtime_observed,
+westwood,2026-12-16T18:00:00Z,2026-12-16T10:00:00-0800,761,southbound,S1,5.96,3.82,0.379,1,gtfs_realtime_observed,
+westwood,2026-12-16T18:00:00Z,2026-12-16T10:00:00-0800,761,southbound,S2,16.61,2.42,0.671,2,gtfs_realtime_observed,
+westwood,2026-12-16T18:00:00Z,2026-12-16T10:00:00-0800,761,southbound,S3,17.76,1.86,0.552,2,gtfs_realtime_observed,

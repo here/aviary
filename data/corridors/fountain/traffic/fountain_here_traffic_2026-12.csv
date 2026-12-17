@@ -830,3 +830,8 @@ fountain,2026-12-17T18:00:00Z,2026-12-17T10:00:00-0800,westbound,S6,,,,1.016,0.0
 fountain,2026-12-17T19:00:00Z,2026-12-17T11:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2026-12-17T19:00:00Z,2026-12-17T11:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2026-12-17T19:00:00Z,2026-12-17T11:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow
+fountain,2026-12-17T21:00:00Z,2026-12-17T13:00:00-0800,eastbound,S1,15.63,26.64,2.08,0.542,0.592,0.0,1,here_traffic_flow
+fountain,2026-12-17T21:00:00Z,2026-12-17T13:00:00-0800,eastbound,S2,8.46,24.13,2.27,0.32,1.0,0.0,1,here_traffic_flow
+fountain,2026-12-17T21:00:00Z,2026-12-17T13:00:00-0800,eastbound,S3,,,,0.976,0.372,0.0,1,here_traffic_flow
+fountain,2026-12-17T21:00:00Z,2026-12-17T13:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2026-12-17T21:00:00Z,2026-12-17T13:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow

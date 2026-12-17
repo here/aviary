@@ -2784,3 +2784,5 @@ olympic,2026-12-17T09:00:00Z,2026-12-17T01:00:00-0800,28,westbound,S1,16.59,2.92
 olympic,2026-12-17T09:00:00Z,2026-12-17T01:00:00-0800,28,westbound,S2,15.62,3.83,0.997,2,gtfs_realtime_observed,
 olympic,2026-12-17T09:00:00Z,2026-12-17T01:00:00-0800,28,westbound,S3,10.63,4.28,0.758,1,gtfs_realtime_observed,
 olympic,2026-12-17T09:00:00Z,2026-12-17T01:00:00-0800,28,westbound,S4,19.84,2.85,0.944,1,gtfs_realtime_observed,
+olympic,2026-12-17T12:00:00Z,2026-12-17T04:00:00-0800,28,westbound,S3,11.71,3.88,0.758,1,gtfs_realtime_observed,
+olympic,2026-12-17T12:00:00Z,2026-12-17T04:00:00-0800,28,westbound,S4,22.86,2.48,0.944,1,gtfs_realtime_observed,

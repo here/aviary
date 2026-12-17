@@ -3508,3 +3508,16 @@ vermont,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,southbound,S3,25.31,24.69,
 vermont,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,southbound,S4,26.07,26.1,4.7,2.04,0.738,0.0,1,here_traffic_flow
 vermont,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,southbound,S5,,,,1.971,0.498,0.0,1,here_traffic_flow
 vermont,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,southbound,S6,28.95,30.11,4.56,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S1,15.8,21.68,9.4,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S2,11.29,23.28,7.95,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S3,17.29,23.52,5.21,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S4,19.06,23.77,6.42,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S5,24.13,28.81,4.9,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,S6,30.62,29.9,4.31,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,northbound,corridor,18.35,24.86,38.19,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S1,16.54,23.42,8.97,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S2,14.42,24.66,6.22,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S3,20.57,24.12,4.38,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S4,23.76,26.03,5.15,2.04,0.753,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S5,,,,1.971,0.498,0.0,1,here_traffic_flow
+vermont,2026-12-17T15:00:00Z,2026-12-17T07:00:00-0800,southbound,S6,29.31,29.97,4.5,2.199,1.0,0.0,1,here_traffic_flow

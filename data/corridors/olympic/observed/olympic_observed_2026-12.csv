@@ -2793,4 +2793,3 @@ olympic,2026-12-17T12:00:00Z,2026-12-17T04:00:00-0800,28,westbound,S2,26.88,2.23
 olympic,2026-12-17T12:00:00Z,2026-12-17T04:00:00-0800,28,westbound,S3,11.71,3.88,0.758,1,gtfs_realtime_observed,
 olympic,2026-12-17T12:00:00Z,2026-12-17T04:00:00-0800,28,westbound,S4,14.32,3.96,0.944,2,gtfs_realtime_observed,
 olympic,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,28,eastbound,S4,15.48,3.66,0.944,1,gtfs_realtime_observed,
-olympic,2026-12-17T13:00:00Z,2026-12-17T05:00:00-0800,28,westbound,S4,10.56,5.36,0.944,1,gtfs_realtime_observed,

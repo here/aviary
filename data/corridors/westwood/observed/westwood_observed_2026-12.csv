@@ -2496,3 +2496,8 @@ westwood,2026-12-19T08:00:00Z,2026-12-19T00:00:00-0800,233,northbound,S3,14.39,2
 westwood,2026-12-19T08:00:00Z,2026-12-19T00:00:00-0800,233,southbound,S1,6.03,3.77,0.379,1,gtfs_realtime_observed,
 westwood,2026-12-19T08:00:00Z,2026-12-19T00:00:00-0800,233,southbound,S2,14.66,2.75,0.671,1,gtfs_realtime_observed,
 westwood,2026-12-19T08:00:00Z,2026-12-19T00:00:00-0800,233,southbound,S3,23.03,1.44,0.552,1,gtfs_realtime_observed,
+westwood,2026-12-19T09:00:00Z,2026-12-19T01:00:00-0800,233,northbound,S1,10.84,2.1,0.379,1,gtfs_realtime_observed,
+westwood,2026-12-19T09:00:00Z,2026-12-19T01:00:00-0800,233,northbound,S2,13.59,2.96,0.671,1,gtfs_realtime_observed,
+westwood,2026-12-19T09:00:00Z,2026-12-19T01:00:00-0800,233,northbound,S3,4.69,7.06,0.552,1,gtfs_realtime_observed,
+westwood,2026-12-19T09:00:00Z,2026-12-19T01:00:00-0800,233,southbound,S1,7.6,2.99,0.379,1,gtfs_realtime_observed,
+westwood,2026-12-19T09:00:00Z,2026-12-19T01:00:00-0800,233,southbound,S2,20.23,1.99,0.671,1,gtfs_realtime_observed,

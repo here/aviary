@@ -2891,6 +2891,6 @@ pico,2026-12-22T00:00:00Z,2026-12-21T16:00:00-0800,30,westbound,S3,5.88,6.78,0.6
 pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,eastbound,S1,10.54,5.63,0.989,1,gtfs_realtime_observed,
 pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,eastbound,S2,6.94,8.59,0.994,2,gtfs_realtime_observed,
 pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,eastbound,S3,7.5,5.31,0.664,2,gtfs_realtime_observed,
-pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,westbound,S1,11.64,5.1,0.989,3,gtfs_realtime_observed,
-pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,westbound,S2,7.82,7.63,0.994,4,gtfs_realtime_observed,
+pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,westbound,S1,12.36,4.8,0.989,4,gtfs_realtime_observed,
+pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,westbound,S2,8.07,7.39,0.994,4,gtfs_realtime_observed,
 pico,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,30,westbound,S3,6.08,6.55,0.664,3,gtfs_realtime_observed,

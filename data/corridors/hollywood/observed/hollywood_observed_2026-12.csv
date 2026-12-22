@@ -6784,3 +6784,7 @@ hollywood,2026-12-22T08:00:00Z,2026-12-22T00:00:00-0800,217,westbound,S1,9.25,4.
 hollywood,2026-12-22T08:00:00Z,2026-12-22T00:00:00-0800,217,westbound,S2,15.14,0.95,0.24,2,gtfs_realtime_observed,
 hollywood,2026-12-22T08:00:00Z,2026-12-22T00:00:00-0800,217,westbound,S3,12.91,3.53,0.759,2,gtfs_realtime_observed,
 hollywood,2026-12-22T08:00:00Z,2026-12-22T00:00:00-0800,217,westbound,S4,9.42,6.39,1.004,2,gtfs_realtime_observed,
+hollywood,2026-12-22T09:00:00Z,2026-12-22T01:00:00-0800,180,eastbound,S2,7.54,1.91,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-22T09:00:00Z,2026-12-22T01:00:00-0800,180,westbound,S2,10.13,1.42,0.24,1,gtfs_realtime_observed,
+hollywood,2026-12-22T09:00:00Z,2026-12-22T01:00:00-0800,180,westbound,S3,14.85,3.07,0.759,1,gtfs_realtime_observed,
+hollywood,2026-12-22T09:00:00Z,2026-12-22T01:00:00-0800,180,westbound,S4,6.84,8.81,1.004,1,gtfs_realtime_observed,

@@ -4495,3 +4495,17 @@ vermont,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,southbound,S4,14.2,25.16,8
 vermont,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,southbound,S5,18.0,28.73,6.57,1.971,1.0,0.0,1,here_traffic_flow
 vermont,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,southbound,S6,19.05,29.92,6.93,2.199,1.0,0.0,1,here_traffic_flow
 vermont,2026-12-22T01:00:00Z,2026-12-21T17:00:00-0800,southbound,corridor,15.16,25.92,46.23,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S1,14.47,21.68,10.26,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S2,13.03,23.25,6.89,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S3,18.61,23.34,4.84,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S4,20.94,23.58,5.85,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S5,19.42,28.79,6.09,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,S6,21.91,30.0,6.02,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,northbound,corridor,17.54,24.8,39.95,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S1,15.31,23.57,9.7,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S2,14.54,25.45,6.17,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S3,17.81,23.43,5.06,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S4,20.38,25.11,6.01,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S5,22.8,28.91,5.19,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,S6,22.72,29.96,5.81,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2026-12-22T03:00:00Z,2026-12-21T19:00:00-0800,southbound,corridor,18.48,25.92,37.93,11.682,1.0,0.0,1,here_traffic_flow

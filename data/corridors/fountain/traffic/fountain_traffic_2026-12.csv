@@ -7055,3 +7055,15 @@ fountain,2026-12-25T19:00:00Z,2026-12-25T11:00:00-0800,westbound,S3,24.85,24.85,
 fountain,2026-12-25T19:00:00Z,2026-12-25T11:00:00-0800,westbound,S4,15.74,15.74,1.22,0.32,1.0,0.0,4,tomtom_traffic_flow
 fountain,2026-12-25T19:00:00Z,2026-12-25T11:00:00-0800,westbound,S5,15.53,15.53,2.65,0.685,1.0,0.0,4,tomtom_traffic_flow
 fountain,2026-12-25T19:00:00Z,2026-12-25T11:00:00-0800,westbound,S6,15.53,15.53,3.92,1.016,0.737,0.0,4,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S1,12.43,22.19,2.62,0.542,0.402,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S2,12.52,21.78,1.53,0.32,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S3,16.57,19.09,3.53,0.976,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S4,15.53,18.17,1.24,0.32,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S5,12.29,15.61,3.35,0.685,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,eastbound,S6,16.66,18.12,3.66,1.016,0.737,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S1,,,,0.542,0.2,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S2,24.85,24.85,0.77,0.32,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S3,24.85,24.85,2.36,0.976,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S4,15.74,15.74,1.22,0.32,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S5,15.53,15.53,2.65,0.685,1.0,0.0,2,tomtom_traffic_flow
+fountain,2026-12-25T20:00:00Z,2026-12-25T12:00:00-0800,westbound,S6,15.53,15.53,3.92,1.016,0.737,0.0,2,tomtom_traffic_flow

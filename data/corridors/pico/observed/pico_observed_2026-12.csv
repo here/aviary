@@ -3620,3 +3620,8 @@ pico,2026-12-27T06:00:00Z,2026-12-26T22:00:00-0800,30,eastbound,S3,8.59,4.64,0.6
 pico,2026-12-27T06:00:00Z,2026-12-26T22:00:00-0800,30,westbound,S1,20.73,2.86,0.989,1,gtfs_realtime_observed,
 pico,2026-12-27T06:00:00Z,2026-12-26T22:00:00-0800,30,westbound,S2,14.62,4.08,0.994,1,gtfs_realtime_observed,
 pico,2026-12-27T06:00:00Z,2026-12-26T22:00:00-0800,30,westbound,S3,9.03,4.41,0.664,1,gtfs_realtime_observed,
+pico,2026-12-27T07:00:00Z,2026-12-26T23:00:00-0800,30,eastbound,S1,12.26,4.84,0.989,1,gtfs_realtime_observed,
+pico,2026-12-27T07:00:00Z,2026-12-26T23:00:00-0800,30,eastbound,S2,13.21,4.51,0.994,1,gtfs_realtime_observed,
+pico,2026-12-27T07:00:00Z,2026-12-26T23:00:00-0800,30,westbound,S1,15.17,3.91,0.989,1,gtfs_realtime_observed,
+pico,2026-12-27T07:00:00Z,2026-12-26T23:00:00-0800,30,westbound,S2,11.96,4.99,0.994,1,gtfs_realtime_observed,
+pico,2026-12-27T07:00:00Z,2026-12-26T23:00:00-0800,30,westbound,S3,8.63,4.62,0.664,1,gtfs_realtime_observed,

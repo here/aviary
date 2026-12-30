@@ -33,6 +33,7 @@
 // The cron fires every 5 minutes and each job checks the minute: flow tiles at :00/:15/:30/:45, incidents at
 // :00/:20/:40, HERE every 90 minutes from 00:00 UTC.
 
+import vermont from "../corridors/vermont.json";
 import hollywood from "../corridors/hollywood.json";
 import fountain from "../corridors/fountain.json";
 import sunset from "../corridors/sunset.json";
@@ -50,7 +51,7 @@ function bbox(...lines) {
   return [Math.min(...lons) - PAD, Math.min(...lats) - PAD, Math.max(...lons) + PAD, Math.max(...lats) + PAD];
 }
 
-// Vermont Av is defined in pipeline/corridor.py: longitude -118.2914, Sunset Bl (34.0980) to Athens Station (33.9285).
+// Keep the established TomTom tile box for Vermont.
 const BOXES = {
   vermont: [-118.2944, 33.9265, -118.2884, 34.1000],
   hollywood_fountain: bbox(hollywood.line, fountain.line),
@@ -65,10 +66,10 @@ const BOXES = {
 // HERE's free 5,000 a month for Traffic; hourly would be about 5,000 and too close.
 const HERE_RADIUS_M = 40;
 const HERE_EVERY_MIN = 90;
-const VERMONT_LINE = [[-118.2919, 34.1010], [-118.2917, 33.9235]]; // as VERMONT in pipeline/build_traffic.py
+const STREETS = [vermont, hollywood, fountain, sunset, pico, olympic, westwood];
 // One incident box over every study street.
 const INCIDENT_BOX = (() => {
-  const all = [VERMONT_LINE, hollywood.line, fountain.line, sunset.line, pico.line, olympic.line, westwood.line];
+  const all = STREETS.map((street) => street.line);
   return bbox(...all).map((v) => Number(v.toFixed(5)));
 })();
 const INCIDENT_EVERY_MIN = 20;
@@ -76,8 +77,7 @@ const INCIDENT_URL = "https://api.tomtom.com/traffic/services/5/incidentDetails"
 const INCIDENT_FIELDS = "{incidents{type,geometry{type,coordinates},properties{id,iconCategory,magnitudeOfDelay,events{description,code,iconCategory},startTime,endTime,from,to,length,delay,roadNumbers,timeValidity,probabilityOfOccurrence,numberOfReports,lastReportTime}}}";
 
 const HERE_CORRIDORS = Object.fromEntries(
-  [["vermont", VERMONT_LINE], ...[hollywood, fountain, sunset, pico, olympic, westwood].map((c) => [c.corridor_id, c.line])]
-    .map(([id, line]) => [id, encode(simplify(line).map(([lon, lat]) => [lat, lon]))]),
+  STREETS.map(({ corridor_id, line }) => [corridor_id, encode(simplify(line).map(([lon, lat]) => [lat, lon]))]),
 );
 
 // Slippy-map tiles covering a box at a zoom level.

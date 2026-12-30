@@ -17,12 +17,13 @@ to be stable, so each bus is timed across the segment: the moment it crosses eac
 interpolated between the two pings either side.
 """
 import argparse
+import json
 import pathlib
 
 import numpy as np
 import pandas as pd
 
-from build_observed import MAX_GAP_S, MAX_SPEED_MPH, MIN_COVERAGE, load
+from build_observed import MAX_GAP_S, MAX_SPEED_MPH, MIN_COVERAGE, hourly as vermont_hourly, load, write_monthly
 from corridor import TIMEZONE
 from polyline import ON_LINE_MI, PolylineCorridor
 
@@ -140,10 +141,17 @@ if __name__ == "__main__":
     ap.add_argument("--raw", type=pathlib.Path, default=pathlib.Path("data/raw"), help="searched recursively")
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/corridors"))
     a = ap.parse_args()
-    c = PolylineCorridor(a.corridor)
+    cfg = json.loads(a.corridor.read_text())
+    pings = load(a.raw)
+    if cfg["corridor_id"] == "vermont":
+        h = vermont_hourly(pings)
+        write_monthly(h, a.out / cfg["corridor_id"] / "observed")
+        print(f"{len(pings):,} pings on {cfg['corridor_id']} -> {len(h):,} section-hours")
+        raise SystemExit(0)
+    c = PolylineCorridor(cfg)
     out = a.out / c.id / "observed"
     out.mkdir(parents=True, exist_ok=True)
-    pings = locate(load(a.raw), c)
+    pings = locate(pings, c)
     if pings.empty:
         raise SystemExit("no pings on this corridor")
 

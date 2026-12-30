@@ -6,7 +6,6 @@ and stores each response under traffic/incidents/ (one gzipped JSON per poll: {"
 the incidents whose line runs along a study street, splits them by section, and keeps one row per incident, section
 and direction, with the first and last time it was seen:
 
-    data/incidents/vermont_incidents_YYYY.csv
     data/corridors/<id>/incidents/<id>_incidents_YYYY.csv
 
     python pipeline/build_incidents.py --raw run/traffic/incidents

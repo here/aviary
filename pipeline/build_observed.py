@@ -3,7 +3,7 @@
 
 Reads the NDJSON written by collect_realtime.py and produces
 
-    data/observed/vermont_observed_YYYY-MM.csv   one file per month, same columns as the schedule archive
+    data/corridors/vermont/observed/vermont_observed_YYYY-MM.csv   one file per month, same columns as the schedule archive
 
 and optionally (--export DIR), one pair of files per UTC day for cold storage:
 
@@ -132,30 +132,38 @@ KEYS = ["hour_start_utc", "route", "direction", "section_id"]
 def write_monthly(h: pd.DataFrame, out_dir: pathlib.Path) -> None:
     """Merge into the per-month files; a re-measured hour replaces the earlier row."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    h = h.copy()
+    h.insert(0, "corridor_id", "vermont")
+    out_dir.mkdir(parents=True, exist_ok=True)
     for month, g in h.groupby(h.hour_start_local.str[:7]):
         target = out_dir / f"vermont_observed_{month}.csv"
         if target.exists():
             old = pd.read_csv(target, dtype={"route": str, "feed_version": str}, keep_default_na=False)
-            g = pd.concat([old, g.astype({"route": str})]).drop_duplicates(KEYS, keep="last")
+            old["corridor_id"] = "vermont"
+            g = pd.concat([old[g.columns], g.astype({"route": str})]).drop_duplicates(KEYS, keep="last")
         g.sort_values(KEYS).to_csv(target, index=False)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raw", type=pathlib.Path, default=pathlib.Path("data/raw"), help="searched recursively")
-    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/observed"))
+    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/corridors/vermont/observed"))
     ap.add_argument("--export", type=pathlib.Path, help="also write daily raw + MDS telemetry files here")
     ap.add_argument("--export-day", type=dt.date.fromisoformat, action="append",
                     help="UTC date to export, repeat for multiple days (default: all dates in the input)")
+    ap.add_argument("--export-only", action="store_true", help="skip the Vermont hourly roll-up")
     a = ap.parse_args()
     if a.export_day and not a.export:
         ap.error("--export-day requires --export")
+    if a.export_only and not a.export:
+        ap.error("--export-only requires --export")
     pings = load(a.raw)
     if pings.empty:
         raise SystemExit("no pings found")
-    h = hourly(pings)
-    write_monthly(h, a.out)
+    if not a.export_only:
+        h = hourly(pings)
+        write_monthly(h, a.out)
+        print(f"{len(pings):,} pings -> {len(h):,} hourly rows")
     if a.export:
         days = {day.isoformat() for day in a.export_day} if a.export_day else None
         export_daily(pings, a.export, days)
-    print(f"{len(pings):,} pings -> {len(h):,} hourly rows")

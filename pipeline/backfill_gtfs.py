@@ -8,12 +8,12 @@ service change from observed running times. This script walks every version
 and reconstructs, for each hour of each day, how fast the timetable has buses
 moving along Vermont Av.
 
-    python pipeline/backfill_gtfs.py --repo /path/to/gtfs_bus --out data
+    python pipeline/backfill_gtfs.py --repo /path/to/gtfs_bus --out data/corridors/vermont
 
 Outputs
-    data/hourly/year=YYYY/vermont_speeds.parquet   all sections, hourly
-    data/hourly_csv/vermont_corridor_YYYY.csv.gz    corridor rows only
-    data/feed_versions.csv                          which GTFS version covers which dates
+    data/corridors/vermont/hourly/year=YYYY/vermont_speeds.parquet   all sections, hourly
+    data/corridors/vermont/hourly_csv/vermont_corridor_YYYY.csv.gz    corridor rows only
+    data/corridors/vermont/feed_versions.csv                          which GTFS version covers which dates
 """
 import argparse
 import datetime as dt
@@ -128,18 +128,12 @@ def active_services(cal: pd.DataFrame, cald: pd.DataFrame) -> dict[dt.date, set[
     return {d: s for d, s in days.items() if s}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--repo", type=pathlib.Path, required=True, help="clone of gitlab.com/LACMTA/gtfs_bus")
-    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data"))
-    ap.add_argument("--end", type=dt.date.fromisoformat, default=dt.date.today() - dt.timedelta(days=1))
-    a = ap.parse_args()
-
-    versions = list_versions(a.repo)
+def backfill(repo: pathlib.Path, out: pathlib.Path, end: dt.date, start: dt.date | None = None) -> None:
+    versions = list_versions(repo)
     feeds = []  # (commit, commit_date, profile, {date: services})
     for n, (commit, cdate) in enumerate(versions, 1):
         try:
-            prof, cal, cald = feed_profile(read_zip(a.repo, commit))
+            prof, cal, cald = feed_profile(read_zip(repo, commit))
         except Exception as exc:  # a malformed historic upload should not stop the run
             print(f"[{n}/{len(versions)}] {cdate} {commit[:8]} SKIPPED: {exc!r}", flush=True)
             continue
@@ -149,10 +143,10 @@ def main() -> None:
 
     # For each date use the newest version published on or before it that has
     # service that day; before the first publication fall back to any version.
-    start = min(min(d) for _, _, _, d in feeds if d)
+    start = start or min(min(d) for _, _, _, d in feeds if d)
     chosen: dict[dt.date, int] = {}
     d = start
-    while d <= a.end:
+    while d <= end:
         pick = next((i for i in range(len(feeds) - 1, -1, -1) if feeds[i][1] <= d and d in feeds[i][3]), None)
         if pick is None:
             pick = next((i for i in range(len(feeds)) if d in feeds[i][3]), None)
@@ -197,24 +191,38 @@ def main() -> None:
     h = h[["hour_start_utc", "hour_start_local", "route", "direction", "section_id", "speed_mph",
            "travel_time_min", "length_mi", "n_trips", "source", "feed_version"]].sort_values(
         ["hour_start_utc", "route", "direction", "section_id"])
+    h.insert(0, "corridor_id", "vermont")
     year = h.hour_start_utc.dt.tz_convert(TIMEZONE).dt.year
 
-    (a.out / "hourly_csv").mkdir(parents=True, exist_ok=True)
+    (out / "hourly_csv").mkdir(parents=True, exist_ok=True)
     for y, g in h.groupby(year):
-        p = a.out / "hourly" / f"year={y}"
+        p = out / "hourly" / f"year={y}"
         p.mkdir(parents=True, exist_ok=True)
         g.to_parquet(p / "vermont_speeds.parquet", index=False, compression="zstd")
         gc = g[g.section_id == "corridor"].copy()
         gc["hour_start_utc"] = gc.hour_start_utc.dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-        gc.to_csv(a.out / "hourly_csv" / f"vermont_corridor_{y}.csv.gz", index=False)
+        gc.to_csv(out / "hourly_csv" / f"vermont_corridor_{y}.csv.gz", index=False)
         print(f"{y}: {len(g):,} rows ({len(gc):,} corridor)")
 
     fv = pd.DataFrame([(d, f"{feeds[i][1].isoformat()}_{feeds[i][0]}") for d, i in sorted(chosen.items())],
                       columns=["date", "feed_version"])
     fv = fv.groupby("feed_version").agg(first_date=("date", "min"), last_date=("date", "max"),
                                         days=("date", "size")).reset_index().sort_values("first_date")
-    fv.to_csv(a.out / "feed_versions.csv", index=False)
+    fv.to_csv(out / "feed_versions.csv", index=False)
+    sections = pd.DataFrame([CORRIDOR] + SECTIONS)
+    sections.insert(0, "corridor_id", "vermont")
+    sections.to_csv(out / "sections.csv", index=False)
     print(f"total {len(h):,} rows, {h.hour_start_utc.min()} .. {h.hour_start_utc.max()}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", type=pathlib.Path, required=True, help="clone of gitlab.com/LACMTA/gtfs_bus")
+    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/corridors/vermont"))
+    ap.add_argument("--end", type=dt.date.fromisoformat, default=dt.date.today() - dt.timedelta(days=1))
+    a = ap.parse_args()
+
+    backfill(a.repo, a.out, a.end)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+corridor_id,section_id,name,north_lat,south_lat,length_mi
+vermont,corridor,Sunset Bl to Athens Station (I-105),34.098,33.9285,11.682
+vermont,S1,Sunset Bl to Wilshire Bl,34.098,34.0621,2.474
+vermont,S2,Wilshire Bl to Washington Bl,34.0621,34.0404,1.496
+vermont,S3,Washington Bl to Exposition Bl,34.0404,34.0186,1.502
+vermont,S4,Exposition Bl to Slauson Av,34.0186,33.989,2.04
+vermont,S5,Slauson Av to Manchester Av,33.989,33.9604,1.971
+vermont,S6,Manchester Av to Athens Station (I-105),33.9604,33.9285,2.199

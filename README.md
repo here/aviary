@@ -56,20 +56,19 @@ summaries and need re-checking before publication.
 
 | Path | Contents |
 |---|---|
-| `data/hourly/year=YYYY/vermont_speeds.parquet` | Every hour since 2016-01-31: corridor plus six sections, both lines, both directions. About 2.2M rows. |
-| `data/hourly_csv/vermont_corridor_YYYY.csv.gz` | The corridor rows of the same table as CSV. |
-| `data/observed/vermont_observed_YYYY-MM.csv` | Speeds measured from live bus GPS, one file per month. Same columns. Grows as the collector runs. |
-| `data/observed/sample/mds_telemetry_*.json.gz` | Sample of the GPS pings as OMF MDS 2.0 Telemetry objects. Daily files go to R2 (`mds/`), not git. |
-| `data/raw/*.ndjson.gz` | Sample of the raw GTFS-realtime vehicle positions as received. Daily files go to R2 (`daily/`). |
-| `data/reference/calitp_speeds_204.csv` | Cal-ITP measured speeds (20th, 50th, 80th percentile by time of day), rolled up to the same sections. |
-| `data/sections.csv`, `data/feed_versions.csv` | Section boundaries; which GTFS version covers which dates. |
+| `data/corridors/vermont/hourly/year=YYYY/vermont_speeds.parquet` | Every hour since 2016-01-31: corridor plus six sections, both lines, both directions. About 2.2M rows. |
+| `data/corridors/vermont/hourly_csv/vermont_corridor_YYYY.csv.gz` | The corridor rows of the same table as CSV. |
+| `data/corridors/vermont/observed/vermont_observed_YYYY-MM.csv` | Speeds measured from live bus GPS, one file per month. Same columns. Grows as the collector runs. |
+| `data/corridors/vermont/observed/sample/mds_telemetry_*.json.gz` | Sample of the GPS pings as OMF MDS 2.0 Telemetry objects. Daily files go to R2 (`mds/`), not git. |
+| `data/corridors/vermont/calitp/calitp_speeds_204.csv` | Cal-ITP measured speeds (20th, 50th, 80th percentile by time of day), rolled up to the same sections. |
+| `data/corridors/vermont/sections.csv`, `data/corridors/vermont/feed_versions.csv` | Section boundaries; which GTFS version covers which dates. |
 
-Columns of the hourly tables: `hour_start_utc`, `hour_start_local`, `route`, `direction`, `section_id`,
+Columns of the hourly tables: `corridor_id`, `hour_start_utc`, `hour_start_local`, `route`, `direction`, `section_id`,
 `speed_mph`, `travel_time_min`, `length_mi`, `n_trips`, `source`, `feed_version`.
 
 ```python
 import pandas as pd
-h = pd.read_parquet("data/hourly")                      # all years
+h = pd.read_parquet("data/corridors/vermont/hourly")                      # all years
 pm = h[(h.section_id == "corridor") & (h.route == "204")]
 ```
 
@@ -78,7 +77,7 @@ pm = h[(h.section_id == "corridor") & (h.route == "204")]
 | Path | Contents |
 |---|---|
 | `corridors/sunset.json` | Sunset Bl / Cesar Chavez Av, Western Av to New High St: path, six sections, project events |
-| `data/corridors/sunset/hourly/year=YYYY/sunset_speeds.parquet` | Scheduled hourly speeds for lines 2, 4 and the former 704 since 2018; same columns plus `corridor_id` |
+| `data/corridors/sunset/hourly/year=YYYY/sunset_speeds.parquet` | Scheduled hourly speeds for lines 2, 4 and the former 704 since 2018; same columns |
 | `corridors/pico.json` | Pico Bl, Crenshaw Bl to Bonnie Brae St: path, three sections, project events (notes in [`docs/projects/pico-bl.md`](docs/projects/pico-bl.md)) |
 | `data/corridors/pico/hourly/year=YYYY/pico_speeds.parquet` | Scheduled hourly speeds for line 30 since 2018 |
 | `corridors/olympic.json`, `data/corridors/olympic/` | Olympic Bl, Crenshaw Bl to Figueroa St: comparison street for Pico Bl (line 28, same cross-street sections). [Metro’s Bus Priority Lanes Transit Improvements](https://www.metro.net/projects/metro-net-olympicbl/) are in planning |
@@ -180,14 +179,14 @@ Notes:
 ```bash
 pip install -r requirements.txt
 git clone --filter=blob:none https://gitlab.com/LACMTA/gtfs_bus.git /tmp/gtfs_bus
-python pipeline/backfill_gtfs.py --repo /tmp/gtfs_bus --out data    # about 10 minutes
+python pipeline/backfill_corridor.py --corridor corridors/vermont.json --repo /tmp/gtfs_bus    # about 10 minutes
 python pipeline/fetch_calitp.py
 python pipeline/collect_realtime.py --minutes 55 --out data/raw     # live pings
 python pipeline/build_observed.py
 python pipeline/build_site.py                                       # writes _site/
 ```
 
-The corridor and its sections are defined once, in `pipeline/corridor.py`.
+Vermont Avenue and its sections are defined in `corridors/vermont.json`.
 
 ## Known limits
 

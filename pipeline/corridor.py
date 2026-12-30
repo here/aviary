@@ -4,23 +4,18 @@ Vermont Av runs due north-south at longitude ~-118.2914, so position along the
 corridor is simply latitude. Sections are bounded by major cross streets.
 """
 
-ROUTES = ("204", "754")  # 204 = Metro Local, 754 = Metro Rapid (same street)
+import json
+from pathlib import Path
+
+VERMONT = json.loads((Path(__file__).resolve().parents[1] / "corridors/vermont.json").read_text())
+ROUTES = tuple(VERMONT["routes"])
 TIMEZONE = "America/Los_Angeles"
 
-VERMONT_LON = -118.2914
+VERMONT_LON = VERMONT["bus_longitude"]
 LON_TOLERANCE = 0.0030  # ~275 m either side: on-street stops and GPS pings only
 MILES_PER_DEG_LAT = 68.92  # at 34 N
 
-# (name, latitude) of the section boundaries, north to south.
-BREAKPOINTS = [
-    ("Sunset Bl", 34.0980),
-    ("Wilshire Bl", 34.0621),
-    ("Washington Bl", 34.0404),
-    ("Exposition Bl", 34.0186),
-    ("Slauson Av", 33.9890),
-    ("Manchester Av", 33.9604),
-    ("Athens Station (I-105)", 33.9285),
-]
+BREAKPOINTS = [(name, lat) for name, _, lat in VERMONT["breakpoints"]]
 
 SECTIONS = []
 for _i, ((_n0, _lat0), (_n1, _lat1)) in enumerate(zip(BREAKPOINTS, BREAKPOINTS[1:]), start=1):

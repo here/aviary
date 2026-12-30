@@ -8,8 +8,8 @@ The traffic Worker stores two providers in R2:
   the corridor filter along that street's path (file name here_<corridor_id>_<YYYY-MM-DDTHHMM>.json.gz).
 This keeps the road pieces that run along each study street and writes, per hour, section and direction:
 
-    TomTom:  data/traffic/vermont_traffic_YYYY-MM.csv, data/corridors/<id>/traffic/<id>_traffic_YYYY-MM.csv
-    HERE:    data/traffic/vermont_here_traffic_YYYY-MM.csv, data/corridors/<id>/traffic/<id>_here_traffic_YYYY-MM.csv
+    TomTom:  data/corridors/<id>/traffic/<id>_traffic_YYYY-MM.csv
+    HERE:    data/corridors/<id>/traffic/<id>_here_traffic_YYYY-MM.csv
 
     python pipeline/build_traffic.py --raw run/traffic/tomtom
     python pipeline/build_traffic.py --provider here --raw run/traffic/here
@@ -43,7 +43,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-from corridor import BREAKPOINTS, TIMEZONE
+from corridor import TIMEZONE
 from mvt import decode
 from polyline import PolylineCorridor
 
@@ -56,17 +56,8 @@ SOURCES = {"tomtom": "tomtom_traffic_flow", "here": "here_traffic_flow"}
 MPS_TO_MPH = 2.236936
 HERE_MIN_CONFIDENCE = 0.7   # above this HERE reports live (probe) speeds; at or below, historical or speed limit
 
-# Vermont Av as a path, north to south so its sections keep the ids used everywhere else (S1 = Sunset to Wilshire).
-VERMONT = {
-    "corridor_id": "vermont", "name": "Vermont Av, Sunset Bl to Athens Station", "routes": ["204", "754"],
-    "directions": {"increasing": "southbound", "decreasing": "northbound"},
-    "breakpoints": [[name, -118.2914, lat] for name, lat in BREAKPOINTS],
-    "line": [[-118.2919, 34.1010], [-118.2917, 33.9235]],  # road centre; the divided south end runs at about -118.2917
-}
-
-
 def corridors() -> list[tuple[PolylineCorridor, pathlib.Path]]:
-    out = [(PolylineCorridor(VERMONT), pathlib.Path("data/traffic"))]
+    out = []
     for path in sorted(pathlib.Path("corridors").glob("*.json")):
         cfg = json.loads(path.read_text())
         out.append((PolylineCorridor(cfg), pathlib.Path("data/corridors") / cfg["corridor_id"] / "traffic"))

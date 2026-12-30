@@ -6,7 +6,7 @@ GTFS-realtime vehicle positions (20th/50th/80th percentile, by time of day).
 It is a snapshot of one recent day, refreshed periodically - an independent
 check on the timetable-derived series, not a history.
 
-Writes data/reference/calitp_speeds_204.csv
+Writes data/corridors/vermont/calitp/calitp_speeds_204.csv
 """
 import argparse
 import datetime as dt
@@ -25,7 +25,7 @@ PERIOD_HOURS = {"Owl": (0, 4), "Early AM": (4, 7), "AM Peak": (7, 10), "Midday":
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/reference"))
+    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/corridors/vermont/calitp"))
     a = ap.parse_args()
     q = urllib.parse.urlencode({"where": "route_name='204' AND agency LIKE 'Los Angeles County Metro%'",
                                 "outFields": "*", "outSR": 4326, "f": "json"})

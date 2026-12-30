@@ -119,4 +119,6 @@ points and storage design are in [`docs/INCIDENTS.md`](INCIDENTS.md); the source
 | 2026-12-02 | Added LADOT’s Dodger Stadium Transportation Study below the Sunset East project link |
 | 2026-12-03 | Linked Metro’s Bus Priority Lanes Transit Improvements from Olympic Bl and documented the implication for its use as a Pico comparison street |
 | 2026-12-10 | D9: Replayed Dec 8 at 23:00 UTC from retained Metro, Swiftly and TomTom snapshots. Restored 76 bus-speed rows, 78 TomTom rows, and 42 Sunset traversals with six hourly summaries. Verified all affected CSVs and chart data on Cloudflare and GitHub Pages ([deploy](https://github.com/here/aviary/actions/runs/48503558801)). |
+| 2026-12-10 | Removed the bundled raw Metro GPS sample. Local collectors can still write to `data/raw/` as needed. |
+| 2026-12-10 | C18: Migrated Vermont to `corridors/vermont.json` and `data/corridors/vermont/`. Updated the builders, collectors, workflows, package and site. All 2,186,532 scheduled rows and chart data matched the baseline. Bus calculations still use Vermont's original latitude model. Pushed 2026-12-30 with the live data written since; old `data/hourly`, `data/observed` and similar Vermont archive addresses moved to `data/corridors/vermont/`. |
 | moved | C3 collisions → E1 |

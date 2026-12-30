@@ -23,11 +23,8 @@ from collections import defaultdict
 from google.protobuf.json_format import MessageToDict
 from google.transit import gtfs_realtime_pb2
 
-VERMONT_ROUTES = {"204", "754"}
-
-
 def study_routes(corridor_dir: pathlib.Path) -> set[str]:
-    routes = set(VERMONT_ROUTES)
+    routes = set()
     for path in corridor_dir.glob("*.json"):
         routes.update(json.loads(path.read_text()).get("routes", []))
     return routes

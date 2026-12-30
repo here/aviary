@@ -159,29 +159,6 @@ def main() -> None:
             r.update(extra)
             resources.append(r)
 
-    # Vermont Av (the original corridor; files predate the corridors/ layout)
-    add("vermont-hourly", "Vermont Av: hourly speeds, whole street and six sections, 2016 onward",
-        paths(root, "data/hourly/year=*/vermont_speeds.parquet"), "parquet",
-        "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-        schema(HOURLY_FIELDS, ["hour_start_utc", "route", "direction", "section_id", "source"]), mediatype="application/vnd.apache.parquet")
-    add("vermont-hourly-csv", "Vermont Av: hourly speeds, whole-street rows only", paths(root, "data/hourly_csv/vermont_corridor_*.csv.gz"),
-        "csv", None, schema(HOURLY_FIELDS), compression="gz", mediatype="text/csv")
-    add("vermont-observed", "Vermont Av: measured hourly speeds from bus GPS", paths(root, "data/observed/vermont_observed_*.csv"), "csv",
-        "One file per local month. Measured since November 2026.", schema(HOURLY_FIELDS))
-    add("vermont-calitp-history", "Vermont Av: measured bus speed history from Cal-ITP, by date and time of day", "data/calitp/vermont_calitp_history.csv"
-        if (root / "data/calitp/vermont_calitp_history.csv").exists() else None, "csv",
-        "Roughly monthly Wednesdays since October 2024, from Cal-ITP's public speed maps.", schema(HISTORY_FIELDS))
-    add("vermont-traffic", "Vermont Av: hourly general-traffic speeds (TomTom)", paths(root, "data/traffic/vermont_traffic_*.csv"), "csv",
-        "One file per local month. Collected since November 2026.", schema(TRAFFIC_FIELDS))
-    add("vermont-incidents", "Vermont Av: traffic incidents by section (TomTom)", paths(root, "data/incidents/vermont_incidents_*.csv"), "csv",
-        "One file per year (by first seen). Polled every 20 minutes since 2026-11-19.", schema(INCIDENT_FIELDS))
-    add("vermont-here-traffic", "Vermont Av: hourly general-traffic speeds (HERE)", paths(root, "data/traffic/vermont_here_traffic_*.csv"), "csv",
-        "One file per local month. Collected every 90 minutes since 2026-11-19; a cross-check on TomTom.", schema(TRAFFIC_FIELDS))
-    if (root / "data/sections.csv").exists():
-        add("vermont-sections", "Vermont Av: sections", "data/sections.csv", "csv", None, csv_schema(root / "data/sections.csv", SECTION_DESC))
-    if (root / "data/feed_versions.csv").exists():
-        add("vermont-feed-versions", "Vermont Av: timetable version in force for each date range", "data/feed_versions.csv", "csv", None,
-            csv_schema(root / "data/feed_versions.csv", FEED_DESC))
     if (root / "data/reference/fatalities_ccrs.csv").exists():
         add("la-fatalities", "Traffic deaths by year: City of Los Angeles (all agencies and LAPD only) and California, from CCRS",
             "data/reference/fatalities_ccrs.csv", "csv", "Sum of NumberKilled per year from CCRS Crashes tables; the current year is partial. Refreshed daily.",
@@ -189,11 +166,6 @@ def main() -> None:
     if (root / "data/reference/fatalities_national.csv").exists():
         add("us-fatalities", "Traffic deaths in the United States (NHTSA)", "data/reference/fatalities_national.csv", "csv",
             "Maintained by hand from NHTSA releases.", csv_schema(root / "data/reference/fatalities_national.csv", {}))
-    if (root / "data/reference/calitp_speeds_204.csv").exists():
-        add("vermont-calitp-reference", "Vermont Av: Cal-ITP measured speeds for line 204 (one-day snapshot)",
-            "data/reference/calitp_speeds_204.csv", "csv", "20th, 50th and 80th percentile speeds by time of day, rolled up to the sections.",
-            csv_schema(root / "data/reference/calitp_speeds_204.csv", {}))
-
     # Corridors defined by a path (corridors/<id>.json)
     corridor_names = []
     for cfg_path in sorted(root.glob("corridors/*.json")):
@@ -221,6 +193,15 @@ def main() -> None:
             "parquet", f"Scheduled speeds for lines {lines}. Hive-partitioned by local year.",
             schema([CORRIDOR_ID] + HOURLY_FIELDS, ["hour_start_utc", "route", "direction", "section_id", "source"]),
             mediatype="application/vnd.apache.parquet")
+        add(f"{cid}-hourly-csv", f"{name}: hourly scheduled speeds, whole-street rows only",
+            paths(root, f"data/corridors/{cid}/hourly_csv/{cid}_corridor_*.csv.gz"),
+            "csv", None, schema([CORRIDOR_ID] + HOURLY_FIELDS), compression="gz", mediatype="text/csv")
+        if cfg.get("calitp_reference"):
+            reference = d / "calitp" / cfg["calitp_reference"]
+            if reference.exists():
+                add(f"{cid}-calitp-reference", f"{name}: Cal-ITP measured speeds (one-day snapshot)",
+                    reference.as_posix(), "csv", "Measured speed percentiles by section and time of day.",
+                    csv_schema(reference, {}))
         add(f"{cid}-observed", f"{name}: measured hourly speeds from bus GPS", paths(root, f"data/corridors/{cid}/observed/{cid}_observed_*.csv"),
             "csv", "One file per local month. Measured since November 2026.", schema([CORRIDOR_ID] + HOURLY_FIELDS))
         add(f"{cid}-sections", f"{name}: sections", f"data/corridors/{cid}/sections.csv", "csv", None,
@@ -239,7 +220,7 @@ def main() -> None:
                 add(f"{cid}-focus-hourly", f"{name}: short-segment crossing times by hour", hourly, "csv", "One file per local month.",
                     csv_schema(root / hourly[-1], FOCUS_HOURLY_DESC))
 
-    streets = ["Vermont Av"] + corridor_names
+    streets = corridor_names
     pkg = {
         "name": "aviary-la-street-speeds",
         "title": "Hourly bus speeds on Los Angeles streets being redesigned: " + ", ".join(streets),

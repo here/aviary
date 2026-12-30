@@ -36,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python pipeline/build_datapackage.py
-          git add data/calitp data/corridors datapackage.json
+          git add data/corridors datapackage.json
           git diff --cached --quiet && exit 0
           git commit -m "Cal-ITP speed history $(date -u +%F)"
           for attempt in 1 2 3 4; do

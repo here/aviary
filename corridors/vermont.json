@@ -1,0 +1,95 @@
+{
+  "corridor_id": "vermont",
+  "name": "Vermont Av, Sunset Bl to Athens Station",
+  "routes": [
+    "204",
+    "754"
+  ],
+  "directions": {
+    "increasing": "southbound",
+    "decreasing": "northbound"
+  },
+  "breakpoints": [
+    [
+      "Sunset Bl",
+      -118.2914,
+      34.098
+    ],
+    [
+      "Wilshire Bl",
+      -118.2914,
+      34.0621
+    ],
+    [
+      "Washington Bl",
+      -118.2914,
+      34.0404
+    ],
+    [
+      "Exposition Bl",
+      -118.2914,
+      34.0186
+    ],
+    [
+      "Slauson Av",
+      -118.2914,
+      33.989
+    ],
+    [
+      "Manchester Av",
+      -118.2914,
+      33.9604
+    ],
+    [
+      "Athens Station (I-105)",
+      -118.2914,
+      33.9285
+    ]
+  ],
+  "line": [
+    [
+      -118.2919,
+      34.101
+    ],
+    [
+      -118.2917,
+      33.9235
+    ]
+  ],
+  "ends": [
+    "North",
+    "South"
+  ],
+  "route_labels": {
+    "204": "204 Local",
+    "754": "754 Rapid"
+  },
+  "source": "Reference line and cross-street boundaries used in the original Vermont Avenue study.",
+  "bus_longitude": -118.2914,
+  "calitp_reference": "calitp_speeds_204.csv",
+  "events": [
+    {
+      "date": "2026-10",
+      "short": "BRT construction starts",
+      "label": "Vermont Transit Corridor BRT groundbreaking (Metro)",
+      "status": "under construction; opening targeted 2028, not confirmed"
+    }
+  ],
+  "project": {
+    "title": "Vermont Transit Corridor (bus rapid transit)",
+    "url": "https://www.metro.net/projects/vermont-corridor/",
+    "owner": "LA Metro",
+    "maps": [
+      {
+        "src": "maps/vermont-brt-stations.jpg",
+        "caption": "Vermont Transit Corridor bus rapid transit stations and layovers (subject to change)",
+        "credit": "LA Metro, 2025 (map 25-1768)",
+        "source": "https://www.metro.net/projects/vermont-corridor/"
+      }
+    ]
+  },
+  "direction_order": [
+    "northbound",
+    "southbound"
+  ]
+}

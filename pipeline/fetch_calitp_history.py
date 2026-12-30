@@ -13,7 +13,6 @@ LA Metro's bus feed appears under three names over time: an internal record id (
     python pipeline/fetch_calitp_history.py                 # downloads into run/calitp/ (cached), writes CSVs
 
 Writes, per street, one row per analysis date, time of day, line, direction and section:
-    data/calitp/vermont_calitp_history.csv
     data/corridors/<id>/calitp/<id>_calitp_history.csv
 
 Matching: each segment's two stops are located on the street's path from LA Metro's current GTFS stops (direction
@@ -36,7 +35,6 @@ from collections import defaultdict
 
 import numpy as np
 
-from build_traffic import VERMONT
 from polyline import PolylineCorridor
 
 BUCKET = "https://storage.googleapis.com/storage/v1/b/calitp-map-tiles/o"
@@ -117,7 +115,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", type=pathlib.Path, default=pathlib.Path("run/calitp"))
     a = ap.parse_args()
-    streets = [(PolylineCorridor(VERMONT), pathlib.Path("data/calitp") / "vermont_calitp_history.csv")]
+    streets = []
     for path in sorted(pathlib.Path("corridors").glob("*.json")):
         cfg = json.loads(path.read_text())
         if cfg.get("routes"):

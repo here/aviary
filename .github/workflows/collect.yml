@@ -113,10 +113,10 @@ jobs:
         run: |
           if [ -n "$(find run/raw -name 'vehicle_positions_*' 2>/dev/null | head -1)" ]; then
             if [ -n "$AWS_ACCESS_KEY_ID" ]; then
-              python pipeline/build_observed.py --raw run/raw --out data/observed --export run/export \
+              python pipeline/build_observed.py --raw run/raw --export-only --export run/export \
                 --export-day "$YESTERDAY_UTC" --export-day "$TODAY_UTC"
             else
-              python pipeline/build_observed.py --raw run/raw --out data/observed --export run/export
+              python pipeline/build_observed.py --raw run/raw --export-only --export run/export
             fi
             for corridor in corridors/*.json; do
               python pipeline/build_observed_corridor.py --corridor "$corridor" --raw run/raw || echo "no pings for $corridor"
@@ -145,7 +145,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python pipeline/build_datapackage.py
-          git add data/observed data/corridors data/traffic data/reference/fatalities_ccrs.csv datapackage.json && { [ -d data/incidents ] && git add data/incidents || true; }
+          git add data/corridors data/reference/fatalities_ccrs.csv datapackage.json
           git diff --cached --quiet || git commit -m "Observed speeds $(date -u +%Y-%m-%dT%H:00Z)"
           # main may have moved while this run worked (a code push, another run): rebase onto it and retry.
           # On a conflict in data files, keep this run's freshly computed version ("theirs" during a rebase).

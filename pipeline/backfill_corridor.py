@@ -9,13 +9,14 @@ Same method and output columns as backfill_gtfs.py (which handles Vermont Av), p
 Writes data/corridors/<id>/hourly/year=YYYY/<id>_speeds.parquet, sections.csv and feed_versions.csv.
 """
 import argparse
+import json
 import datetime as dt
 import pathlib
 
 import numpy as np
 import pandas as pd
 
-from backfill_gtfs import active_services, list_versions, read_zip, to_seconds
+from backfill_gtfs import backfill as backfill_vermont, active_services, list_versions, read_zip, to_seconds
 from corridor import TIMEZONE
 from polyline import ON_LINE_MI, SNAP_MI, PolylineCorridor
 
@@ -71,14 +72,19 @@ def main() -> None:
     ap.add_argument("--corridor", type=pathlib.Path, required=True)
     ap.add_argument("--repo", type=pathlib.Path, required=True, help="clone of gitlab.com/LACMTA/gtfs_bus")
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("data/corridors"))
-    ap.add_argument("--start", type=dt.date.fromisoformat, default=dt.date(2018, 1, 1))
+    ap.add_argument("--start", type=dt.date.fromisoformat, help="first service date (2018 by default, or full archived history for Vermont)")
     ap.add_argument("--end", type=dt.date.fromisoformat, default=dt.date.today() - dt.timedelta(days=1))
     a = ap.parse_args()
-    c = PolylineCorridor(a.corridor)
+    cfg = json.loads(a.corridor.read_text())
+    if cfg["corridor_id"] == "vermont":
+        backfill_vermont(a.repo, a.out / cfg["corridor_id"], a.end, a.start)
+        return
+    c = PolylineCorridor(cfg)
+    start = a.start or dt.date(2018, 1, 1)
 
     versions = list_versions(a.repo)
-    before = [v for v in versions if v[1] < a.start]
-    versions = before[-3:] + [v for v in versions if v[1] >= a.start]  # keep a few earlier ones to cover the first dates
+    before = [v for v in versions if v[1] < start]
+    versions = before[-3:] + [v for v in versions if v[1] >= start]  # keep a few earlier ones to cover the first dates
     feeds = []
     for n, (commit, cdate) in enumerate(versions, 1):
         try:
@@ -90,7 +96,7 @@ def main() -> None:
         feeds.append((commit[:8], cdate, prof, days))
         print(f"[{n}/{len(versions)}] {cdate} {commit[:8]} services={prof.service_id.nunique()} days={len(days)}", flush=True)
 
-    chosen, d = {}, a.start
+    chosen, d = {}, start
     while d <= a.end:
         pick = next((i for i in range(len(feeds) - 1, -1, -1) if feeds[i][1] <= d and d in feeds[i][3]), None)
         if pick is None:

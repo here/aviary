@@ -1,11 +1,11 @@
 {
   "name": "aviary-la-street-speeds",
-  "title": "Hourly bus speeds on Los Angeles streets being redesigned: Vermont Av, Hollywood Bl, Olympic Bl, Pico Bl, Sunset Bl and Cesar Chavez Av, Westwood Bl",
+  "title": "Hourly bus speeds on Los Angeles streets being redesigned: Hollywood Bl, Olympic Bl, Pico Bl, Sunset Bl and Cesar Chavez Av, Vermont Av, Westwood Bl",
   "description": "Scheduled hourly bus speeds rebuilt from LA Metro's timetable history (Vermont Av since 2016, other streets since 2018), and measured speeds from bus GPS since November 2026. Speeds include stops. Each street's definition file lists the project dates on it.",
   "profile": "data-package",
   "version": "0.2.0",
   "created": "2026-11-17T00:00:00Z",
-  "updated": "2026-12-30T08:36:42Z",
+  "updated": "2026-12-30T08:44:59Z",
   "homepage": "https://aviary.herebox.org",
   "keywords": [
     "Los Angeles",
@@ -67,2290 +67,6 @@
     }
   ],
   "resources": [
-    {
-      "name": "vermont-hourly-2016",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2016)",
-      "path": "data/hourly/year=2016/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2017",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2017)",
-      "path": "data/hourly/year=2017/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2018",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2018)",
-      "path": "data/hourly/year=2018/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2019",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2019)",
-      "path": "data/hourly/year=2019/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2020",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2020)",
-      "path": "data/hourly/year=2020/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2021",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2021)",
-      "path": "data/hourly/year=2021/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2022",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2022)",
-      "path": "data/hourly/year=2022/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2023",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2023)",
-      "path": "data/hourly/year=2023/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2024",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2024)",
-      "path": "data/hourly/year=2024/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2025",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2025)",
-      "path": "data/hourly/year=2025/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-2026",
-      "title": "Vermont Av: hourly speeds, whole street and six sections, 2016 onward (2026)",
-      "path": "data/hourly/year=2026/vermont_speeds.parquet",
-      "format": "parquet",
-      "group": "vermont-hourly",
-      "description": "Scheduled speeds for lines 204 and 754, Sunset Bl to Athens Station. Hive-partitioned by local year.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ],
-        "primaryKey": [
-          "hour_start_utc",
-          "route",
-          "direction",
-          "section_id",
-          "source"
-        ]
-      },
-      "mediatype": "application/vnd.apache.parquet"
-    },
-    {
-      "name": "vermont-hourly-csv-2016",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2016)",
-      "path": "data/hourly_csv/vermont_corridor_2016.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2017",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2017)",
-      "path": "data/hourly_csv/vermont_corridor_2017.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2018",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2018)",
-      "path": "data/hourly_csv/vermont_corridor_2018.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2019",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2019)",
-      "path": "data/hourly_csv/vermont_corridor_2019.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2020",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2020)",
-      "path": "data/hourly_csv/vermont_corridor_2020.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2021",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2021)",
-      "path": "data/hourly_csv/vermont_corridor_2021.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2022",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2022)",
-      "path": "data/hourly_csv/vermont_corridor_2022.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2023",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2023)",
-      "path": "data/hourly_csv/vermont_corridor_2023.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2024",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2024)",
-      "path": "data/hourly_csv/vermont_corridor_2024.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2025",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2025)",
-      "path": "data/hourly_csv/vermont_corridor_2025.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-hourly-csv-2026",
-      "title": "Vermont Av: hourly speeds, whole-street rows only (2026)",
-      "path": "data/hourly_csv/vermont_corridor_2026.csv.gz",
-      "format": "csv",
-      "group": "vermont-hourly-csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      },
-      "compression": "gz",
-      "mediatype": "text/csv"
-    },
-    {
-      "name": "vermont-observed-2026-11",
-      "title": "Vermont Av: measured hourly speeds from bus GPS (2026-11)",
-      "path": "data/observed/vermont_observed_2026-11.csv",
-      "format": "csv",
-      "group": "vermont-observed",
-      "description": "One file per local month. Measured since November 2026.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-observed-2026-12",
-      "title": "Vermont Av: measured hourly speeds from bus GPS (2026-12)",
-      "path": "data/observed/vermont_observed_2026-12.csv",
-      "format": "csv",
-      "group": "vermont-observed",
-      "description": "One file per local month. Measured since November 2026.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "Average speed over the section in miles per hour, stops and signals included."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
-          },
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-calitp-history",
-      "title": "Vermont Av: measured bus speed history from Cal-ITP, by date and time of day",
-      "path": "data/calitp/vermont_calitp_history.csv",
-      "format": "csv",
-      "description": "Roughly monthly Wednesdays since October 2024, from Cal-ITP's public speed maps.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier."
-          },
-          {
-            "name": "analysis_date",
-            "type": "date",
-            "description": "Day Cal-ITP analysed (a Wednesday)."
-          },
-          {
-            "name": "period",
-            "type": "string",
-            "description": "Cal-ITP time of day: Owl, Early AM, AM Peak, Midday, PM Peak, Evening (All day in early files)."
-          },
-          {
-            "name": "hours",
-            "type": "string",
-            "description": "Clock hours of the period, local time."
-          },
-          {
-            "name": "route",
-            "type": "string",
-            "description": "LA Metro bus line."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel along the street, from the order of the segment's two stops."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "Section id; see that street's sections file."
-          },
-          {
-            "name": "p20_mph",
-            "type": "number",
-            "description": "20th percentile measured bus speed over the section (distance over summed segment travel time)."
-          },
-          {
-            "name": "p50_mph",
-            "type": "number",
-            "description": "Median measured bus speed over the section."
-          },
-          {
-            "name": "p80_mph",
-            "type": "number",
-            "description": "80th percentile measured bus speed over the section."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "coverage",
-            "type": "number",
-            "description": "Share of the section covered by matched stop-to-stop segments."
-          },
-          {
-            "name": "n_trips",
-            "type": "integer",
-            "description": "Fewest trips on any contributing segment."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`calitp_segment_speeds` = Cal-ITP public speed maps (bucket calitp-map-tiles)."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-traffic-2026-11",
-      "title": "Vermont Av: hourly general-traffic speeds (TomTom) (2026-11)",
-      "path": "data/traffic/vermont_traffic_2026-11.csv",
-      "format": "csv",
-      "group": "vermont-traffic",
-      "description": "One file per local month. Collected since November 2026.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
-          },
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel along the street."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
-          },
-          {
-            "name": "free_flow_mph",
-            "type": "number",
-            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Minutes to traverse the section at speed_mph."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "coverage",
-            "type": "number",
-            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
-          },
-          {
-            "name": "closed_share",
-            "type": "number",
-            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
-          },
-          {
-            "name": "n_snapshots",
-            "type": "integer",
-            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-traffic-2026-12",
-      "title": "Vermont Av: hourly general-traffic speeds (TomTom) (2026-12)",
-      "path": "data/traffic/vermont_traffic_2026-12.csv",
-      "format": "csv",
-      "group": "vermont-traffic",
-      "description": "One file per local month. Collected since November 2026.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
-          },
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel along the street."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
-          },
-          {
-            "name": "free_flow_mph",
-            "type": "number",
-            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Minutes to traverse the section at speed_mph."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "coverage",
-            "type": "number",
-            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
-          },
-          {
-            "name": "closed_share",
-            "type": "number",
-            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
-          },
-          {
-            "name": "n_snapshots",
-            "type": "integer",
-            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-incidents",
-      "title": "Vermont Av: traffic incidents by section (TomTom)",
-      "path": "data/incidents/vermont_incidents_2026.csv",
-      "format": "csv",
-      "description": "One file per year (by first seen). Polled every 20 minutes since 2026-11-19.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
-          },
-          {
-            "name": "incident_id",
-            "type": "string",
-            "description": "TomTom incident id; the same incident keeps its id while it lasts."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "Section the incident covers (an incident spanning two sections has one row for each)."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel affected, from the order of the incident's points."
-          },
-          {
-            "name": "category",
-            "type": "string",
-            "description": "TomTom icon category: accident, jam, road works, lane closed, road closed, broken down vehicle, dangerous conditions, flooding, and others."
-          },
-          {
-            "name": "description",
-            "type": "string",
-            "description": "TomTom event descriptions, joined with `; ` (for example `Stopped traffic`)."
-          },
-          {
-            "name": "magnitude",
-            "type": "integer",
-            "description": "Size of delay: 0 unknown, 1 minor, 2 moderate, 3 major, 4 undefined (used for closures)."
-          },
-          {
-            "name": "max_delay_s",
-            "type": "integer",
-            "description": "Largest delay TomTom reported for the incident while it was seen, in seconds."
-          },
-          {
-            "name": "start_time_utc",
-            "type": "string",
-            "description": "Incident start reported by TomTom (ISO 8601, UTC)."
-          },
-          {
-            "name": "end_time_utc",
-            "type": "string",
-            "description": "Expected or reported end (ISO 8601, UTC); empty if unknown."
-          },
-          {
-            "name": "first_seen_utc",
-            "type": "datetime",
-            "description": "First 20-minute poll in which the incident appeared."
-          },
-          {
-            "name": "last_seen_utc",
-            "type": "datetime",
-            "description": "Last poll in which it appeared."
-          },
-          {
-            "name": "from_street",
-            "type": "string",
-            "description": "TomTom's description of where it starts."
-          },
-          {
-            "name": "to_street",
-            "type": "string",
-            "description": "TomTom's description of where it ends."
-          },
-          {
-            "name": "length_on_section_mi",
-            "type": "number",
-            "description": "Miles of the section the incident covers."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`tomtom_incident_details` = TomTom Traffic API v5 Incident Details, polled every 20 minutes."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-here-traffic-2026-11",
-      "title": "Vermont Av: hourly general-traffic speeds (HERE) (2026-11)",
-      "path": "data/traffic/vermont_here_traffic_2026-11.csv",
-      "format": "csv",
-      "group": "vermont-here-traffic",
-      "description": "One file per local month. Collected every 90 minutes since 2026-11-19; a cross-check on TomTom.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
-          },
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel along the street."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
-          },
-          {
-            "name": "free_flow_mph",
-            "type": "number",
-            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Minutes to traverse the section at speed_mph."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "coverage",
-            "type": "number",
-            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
-          },
-          {
-            "name": "closed_share",
-            "type": "number",
-            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
-          },
-          {
-            "name": "n_snapshots",
-            "type": "integer",
-            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-here-traffic-2026-12",
-      "title": "Vermont Av: hourly general-traffic speeds (HERE) (2026-12)",
-      "path": "data/traffic/vermont_here_traffic_2026-12.csv",
-      "format": "csv",
-      "group": "vermont-here-traffic",
-      "description": "One file per local month. Collected every 90 minutes since 2026-11-19; a cross-check on TomTom.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "corridor_id",
-            "type": "string",
-            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
-          },
-          {
-            "name": "hour_start_utc",
-            "type": "datetime",
-            "description": "Start of the hour, UTC (ISO 8601)."
-          },
-          {
-            "name": "hour_start_local",
-            "type": "string",
-            "description": "Start of the hour in America/Los_Angeles with UTC offset."
-          },
-          {
-            "name": "direction",
-            "type": "string",
-            "description": "Direction of travel along the street."
-          },
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
-          },
-          {
-            "name": "speed_mph",
-            "type": "number",
-            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
-          },
-          {
-            "name": "free_flow_mph",
-            "type": "number",
-            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
-          },
-          {
-            "name": "travel_time_min",
-            "type": "number",
-            "description": "Minutes to traverse the section at speed_mph."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length in miles."
-          },
-          {
-            "name": "coverage",
-            "type": "number",
-            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
-          },
-          {
-            "name": "closed_share",
-            "type": "number",
-            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
-          },
-          {
-            "name": "n_snapshots",
-            "type": "integer",
-            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
-          },
-          {
-            "name": "source",
-            "type": "string",
-            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-sections",
-      "title": "Vermont Av: sections",
-      "path": "data/sections.csv",
-      "format": "csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "section_id",
-            "type": "string",
-            "description": "Section id; `corridor` is the whole street."
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "description": "From cross street to cross street."
-          },
-          {
-            "name": "north_lat",
-            "type": "number",
-            "description": "Northern boundary latitude (Vermont Av runs north-south)."
-          },
-          {
-            "name": "south_lat",
-            "type": "number",
-            "description": "Southern boundary latitude."
-          },
-          {
-            "name": "length_mi",
-            "type": "number",
-            "description": "Section length, miles."
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-feed-versions",
-      "title": "Vermont Av: timetable version in force for each date range",
-      "path": "data/feed_versions.csv",
-      "format": "csv",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "feed_version",
-            "type": "string",
-            "description": "GTFS version: publication date and git commit."
-          },
-          {
-            "name": "first_date",
-            "type": "string",
-            "description": "First service date it covers."
-          },
-          {
-            "name": "last_date",
-            "type": "string",
-            "description": "Last service date it covers."
-          },
-          {
-            "name": "days",
-            "type": "integer",
-            "description": "Number of service days."
-          }
-        ]
-      }
-    },
     {
       "name": "la-fatalities",
       "title": "Traffic deaths by year: City of Los Angeles (all agencies and LAPD only) and California, from CCRS",
@@ -2418,70 +134,6 @@
           },
           {
             "name": "url",
-            "type": "string"
-          }
-        ]
-      }
-    },
-    {
-      "name": "vermont-calitp-reference",
-      "title": "Vermont Av: Cal-ITP measured speeds for line 204 (one-day snapshot)",
-      "path": "data/reference/calitp_speeds_204.csv",
-      "format": "csv",
-      "description": "20th, 50th and 80th percentile speeds by time of day, rolled up to the sections.",
-      "profile": "tabular-data-resource",
-      "schema": {
-        "fields": [
-          {
-            "name": "section_id",
-            "type": "string"
-          },
-          {
-            "name": "direction",
-            "type": "string"
-          },
-          {
-            "name": "time_period",
-            "type": "string"
-          },
-          {
-            "name": "p20_mph",
-            "type": "number"
-          },
-          {
-            "name": "p50_mph",
-            "type": "number"
-          },
-          {
-            "name": "p80_mph",
-            "type": "number"
-          },
-          {
-            "name": "median_n_trips",
-            "type": "number"
-          },
-          {
-            "name": "n_segments",
-            "type": "integer"
-          },
-          {
-            "name": "start_hour",
-            "type": "integer"
-          },
-          {
-            "name": "end_hour",
-            "type": "integer"
-          },
-          {
-            "name": "route",
-            "type": "integer"
-          },
-          {
-            "name": "source",
-            "type": "string"
-          },
-          {
-            "name": "retrieved",
             "type": "string"
           }
         ]
@@ -8982,6 +6634,2487 @@
             "name": "speed_mph_median",
             "type": "number",
             "description": "Segment length over the middle crossing time, mph."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-calitp-history",
+      "title": "Vermont Av, Sunset Bl to Athens Station: measured bus speed history from Cal-ITP",
+      "path": "data/corridors/vermont/calitp/vermont_calitp_history.csv",
+      "format": "csv",
+      "description": "Roughly monthly Wednesdays since October 2024, from Cal-ITP's public speed maps.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier."
+          },
+          {
+            "name": "analysis_date",
+            "type": "date",
+            "description": "Day Cal-ITP analysed (a Wednesday)."
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Cal-ITP time of day: Owl, Early AM, AM Peak, Midday, PM Peak, Evening (All day in early files)."
+          },
+          {
+            "name": "hours",
+            "type": "string",
+            "description": "Clock hours of the period, local time."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street, from the order of the segment's two stops."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "Section id; see that street's sections file."
+          },
+          {
+            "name": "p20_mph",
+            "type": "number",
+            "description": "20th percentile measured bus speed over the section (distance over summed segment travel time)."
+          },
+          {
+            "name": "p50_mph",
+            "type": "number",
+            "description": "Median measured bus speed over the section."
+          },
+          {
+            "name": "p80_mph",
+            "type": "number",
+            "description": "80th percentile measured bus speed over the section."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched stop-to-stop segments."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Fewest trips on any contributing segment."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`calitp_segment_speeds` = Cal-ITP public speed maps (bucket calitp-map-tiles)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-traffic-2026-11",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (TomTom) (2026-11)",
+      "path": "data/corridors/vermont/traffic/vermont_traffic_2026-11.csv",
+      "format": "csv",
+      "group": "vermont-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-traffic-2026-12",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (TomTom) (2026-12)",
+      "path": "data/corridors/vermont/traffic/vermont_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "vermont-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-incidents",
+      "title": "Vermont Av, Sunset Bl to Athens Station: traffic incidents by section (TomTom)",
+      "path": "data/corridors/vermont/incidents/vermont_incidents_2026.csv",
+      "format": "csv",
+      "description": "One file per year (by first seen). Polled every 20 minutes since 2026-11-19.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "incident_id",
+            "type": "string",
+            "description": "TomTom incident id; the same incident keeps its id while it lasts."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "Section the incident covers (an incident spanning two sections has one row for each)."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel affected, from the order of the incident's points."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "TomTom icon category: accident, jam, road works, lane closed, road closed, broken down vehicle, dangerous conditions, flooding, and others."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "TomTom event descriptions, joined with `; ` (for example `Stopped traffic`)."
+          },
+          {
+            "name": "magnitude",
+            "type": "integer",
+            "description": "Size of delay: 0 unknown, 1 minor, 2 moderate, 3 major, 4 undefined (used for closures)."
+          },
+          {
+            "name": "max_delay_s",
+            "type": "integer",
+            "description": "Largest delay TomTom reported for the incident while it was seen, in seconds."
+          },
+          {
+            "name": "start_time_utc",
+            "type": "string",
+            "description": "Incident start reported by TomTom (ISO 8601, UTC)."
+          },
+          {
+            "name": "end_time_utc",
+            "type": "string",
+            "description": "Expected or reported end (ISO 8601, UTC); empty if unknown."
+          },
+          {
+            "name": "first_seen_utc",
+            "type": "datetime",
+            "description": "First 20-minute poll in which the incident appeared."
+          },
+          {
+            "name": "last_seen_utc",
+            "type": "datetime",
+            "description": "Last poll in which it appeared."
+          },
+          {
+            "name": "from_street",
+            "type": "string",
+            "description": "TomTom's description of where it starts."
+          },
+          {
+            "name": "to_street",
+            "type": "string",
+            "description": "TomTom's description of where it ends."
+          },
+          {
+            "name": "length_on_section_mi",
+            "type": "number",
+            "description": "Miles of the section the incident covers."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_incident_details` = TomTom Traffic API v5 Incident Details, polled every 20 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-here-traffic-2026-11",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (HERE) (2026-11)",
+      "path": "data/corridors/vermont/traffic/vermont_here_traffic_2026-11.csv",
+      "format": "csv",
+      "group": "vermont-here-traffic",
+      "description": "One file per local month. Collected every 90 minutes since 2026-11-19; a cross-check on TomTom.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-here-traffic-2026-12",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (HERE) (2026-12)",
+      "path": "data/corridors/vermont/traffic/vermont_here_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "vermont-here-traffic",
+      "description": "One file per local month. Collected every 90 minutes since 2026-11-19; a cross-check on TomTom.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-definition",
+      "title": "Vermont Av, Sunset Bl to Athens Station: definition",
+      "path": "corridors/vermont.json",
+      "format": "json",
+      "description": "Street path, section boundaries, bus lines and project dates.",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "vermont-hourly-2016",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2016)",
+      "path": "data/corridors/vermont/hourly/year=2016/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2017",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2017)",
+      "path": "data/corridors/vermont/hourly/year=2017/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2018",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2018)",
+      "path": "data/corridors/vermont/hourly/year=2018/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2019",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2019)",
+      "path": "data/corridors/vermont/hourly/year=2019/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2020",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2020)",
+      "path": "data/corridors/vermont/hourly/year=2020/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2021",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2021)",
+      "path": "data/corridors/vermont/hourly/year=2021/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2022",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2022)",
+      "path": "data/corridors/vermont/hourly/year=2022/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2023",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2023)",
+      "path": "data/corridors/vermont/hourly/year=2023/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2024",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2024)",
+      "path": "data/corridors/vermont/hourly/year=2024/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2025",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2025)",
+      "path": "data/corridors/vermont/hourly/year=2025/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-2026",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds (2026)",
+      "path": "data/corridors/vermont/hourly/year=2026/vermont_speeds.parquet",
+      "format": "parquet",
+      "group": "vermont-hourly",
+      "description": "Scheduled speeds for lines 204, 754. Hive-partitioned by local year.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ],
+        "primaryKey": [
+          "hour_start_utc",
+          "route",
+          "direction",
+          "section_id",
+          "source"
+        ]
+      },
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "vermont-hourly-csv-2016",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2016)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2016.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2017",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2017)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2017.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2018",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2018)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2018.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2019",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2019)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2019.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2020",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2020)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2020.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2021",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2021)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2021.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2022",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2022)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2022.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2023",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2023)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2023.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2024",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2024)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2024.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2025",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2025)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2025.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-hourly-csv-2026",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly scheduled speeds, whole-street rows only (2026)",
+      "path": "data/corridors/vermont/hourly_csv/vermont_corridor_2026.csv.gz",
+      "format": "csv",
+      "group": "vermont-hourly-csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      },
+      "compression": "gz",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "vermont-calitp-reference",
+      "title": "Vermont Av, Sunset Bl to Athens Station: Cal-ITP measured speeds (one-day snapshot)",
+      "path": "data/corridors/vermont/calitp/calitp_speeds_204.csv",
+      "format": "csv",
+      "description": "Measured speed percentiles by section and time of day.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "section_id",
+            "type": "string"
+          },
+          {
+            "name": "direction",
+            "type": "string"
+          },
+          {
+            "name": "time_period",
+            "type": "string"
+          },
+          {
+            "name": "p20_mph",
+            "type": "number"
+          },
+          {
+            "name": "p50_mph",
+            "type": "number"
+          },
+          {
+            "name": "p80_mph",
+            "type": "number"
+          },
+          {
+            "name": "median_n_trips",
+            "type": "number"
+          },
+          {
+            "name": "n_segments",
+            "type": "integer"
+          },
+          {
+            "name": "start_hour",
+            "type": "integer"
+          },
+          {
+            "name": "end_hour",
+            "type": "integer"
+          },
+          {
+            "name": "route",
+            "type": "integer"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "retrieved",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-observed-2026-11",
+      "title": "Vermont Av, Sunset Bl to Athens Station: measured hourly speeds from bus GPS (2026-11)",
+      "path": "data/corridors/vermont/observed/vermont_observed_2026-11.csv",
+      "format": "csv",
+      "group": "vermont-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-observed-2026-12",
+      "title": "Vermont Av, Sunset Bl to Athens Station: measured hourly speeds from bus GPS (2026-12)",
+      "path": "data/corridors/vermont/observed/vermont_observed_2026-12.csv",
+      "format": "csv",
+      "group": "vermont-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-sections",
+      "title": "Vermont Av, Sunset Bl to Athens Station: sections",
+      "path": "data/corridors/vermont/sections.csv",
+      "format": "csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "Section id; `corridor` is the whole street."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "From cross street to cross street."
+          },
+          {
+            "name": "north_lat",
+            "type": "number",
+            "description": "Northern boundary latitude (Vermont Av runs north-south)."
+          },
+          {
+            "name": "south_lat",
+            "type": "number",
+            "description": "Southern boundary latitude."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length, miles."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-feed-versions",
+      "title": "Vermont Av, Sunset Bl to Athens Station: timetable version in force for each date range",
+      "path": "data/corridors/vermont/feed_versions.csv",
+      "format": "csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "GTFS version: publication date and git commit."
+          },
+          {
+            "name": "first_date",
+            "type": "string",
+            "description": "First service date it covers."
+          },
+          {
+            "name": "last_date",
+            "type": "string",
+            "description": "Last service date it covers."
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Number of service days."
           }
         ]
       }

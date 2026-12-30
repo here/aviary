@@ -54,6 +54,10 @@ table.plain td { white-space: normal; text-align: left; vertical-align: top; }
 table.plain th { text-align: left; }
 table.plain td:first-child { min-width: 14em; }
 table.plain a { color: var(--accent); }
+.proj-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--grid); margin: 4px 0 8px; }
+.proj-tabs button { font: 600 15px/1.2 var(--body); color: var(--ink-3); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
+.proj-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.proj-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 table.plain tr.group th { text-align: left; padding-top: 16px; font-family: var(--display); font-size: 16.5px; letter-spacing: 0; text-transform: none; color: var(--ink); border-bottom: 1px solid var(--ink-3); }
 .sources { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
 @media (max-width: 760px) { .sources { grid-template-columns: minmax(0, 1fr); } }
@@ -298,7 +302,11 @@ code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: va
   <section class="panel" id="projects">
     <h2>Los Angeles street safety projects</h2>
     <p>Street redesigns in the Los Angeles area. Dates and status come from agency updates and news coverage; follow the links for the official details.</p>
-    <div class="tablewrap"><table class="plain">
+    <div class="proj-tabs" role="tablist" aria-label="Street projects">
+      <button type="button" role="tab" id="proj-tab-tracked" aria-controls="proj-panel-tracked" aria-selected="true">Tracked streets</button>
+      <button type="button" role="tab" id="proj-tab-pending" aria-controls="proj-panel-pending" aria-selected="false" tabindex="-1">Pending corridors</button>
+    </div>
+    <div class="tablewrap" role="tabpanel" id="proj-panel-tracked" aria-labelledby="proj-tab-tracked"><table class="plain">
       <thead><tr><th>Project</th><th>Where</th><th>Agency</th><th>Status</th></tr></thead>
       <tbody>
         <tr class="group"><th colspan="4">Vermont Av</th></tr>
@@ -315,6 +323,15 @@ code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: va
         <tr><td><a href="https://ladotlivablestreets.org/projects/westwood" target="_blank" rel="noopener">Westwood Boulevard Safety and Mobility Project</a></td><td>Westwood Bl between UCLA and the Metro E Line: 2.2 mi of protected bike lanes, 1.1 mi of bus lanes with boarding platforms, safer crossings (Metro lines 761 and 233 measured Le Conte Av to Santa Monica Bl; traffic only south of there)</td><td>LADOT</td><td>Planning and design; engagement phase 2 fall 2026, design final winter 2026, construction phase 1 (curb ramps) spring 2027</td></tr>
         <tr class="group"><th colspan="4">Fountain Av (no bus data yet)</th></tr>
         <tr><td><a href="https://engage.weho.org/fountain" target="_blank" rel="noopener">Fountain Avenue Streetscape Project</a></td><td>Fountain Av, La Cienega Bl to La Brea Av</td><td>City of West Hollywood</td><td>Phase 1 approved September 2025; construction expected late 2026 to early 2027</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap" role="tabpanel" id="proj-panel-pending" aria-labelledby="proj-tab-pending" hidden>
+      <p>Projects being considered for tracking. No street definition or data yet.</p>
+      <table class="plain">
+      <thead><tr><th>Project</th><th>Where</th><th>Agency</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="group"><th colspan="4">Broadway (South Los Angeles)</th></tr>
+        <tr><td><a href="https://ladotlivablestreets.org/projects/broadway" target="_blank" rel="noopener">South Broadway Safety and Mobility Project</a></td><td>South Broadway, Martin Luther King Jr. Bl to Manchester Av (Florence, South Park, Historic South-Central; Council Districts 8 and 9). Planned bus priority lanes, safer crosswalks and intersections, bike connections to the Rail to Rail path, traffic calming</td><td>LADOT with LA Metro</td><td>Planning and outreach; project update presented fall 2026. 95 collisions with a death or severe injury from 2014 to 2023, half involving someone walking or on a bike. South of Manchester Av (to Imperial Hwy) was redesigned in 2020 and is being made permanent as &ldquo;Broadway Sur&rdquo; (Bureau of Street Services)</td></tr>
         <tr class="group"><th colspan="4">Sepulveda Blvd</th></tr>
         <tr><td><a href="https://www.culvercity.gov/Services/Parking-Streets-Transportation/Sepulveda-Connects" target="_blank" rel="noopener">Sepulveda Connects</a></td><td>Sepulveda Blvd</td><td>City of Culver City</td><td>More details pending</td></tr>
       </tbody>
@@ -891,4 +908,24 @@ document.querySelectorAll("nav.toc a[href^='#']").forEach(a => a.addEventListene
 addEventListener("hashchange", () => { const h = hashStreet(); if (h && h !== state.cor) { state.cor = h; state.sec = "corridor"; render(); } });
 if (!hashStreet()) try { history.replaceState(null, "", location.pathname + "#" + state.cor); } catch (e) {}
 render();
+
+(function () {
+  const tabs = [...document.querySelectorAll('.proj-tabs [role="tab"]')];
+  function pick(t, focus) {
+    tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+})();
 </script>

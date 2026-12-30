@@ -20,6 +20,7 @@ stretch over time** (delays, collisions by severity and by who was involved), de
 | Path | What |
 |---|---|
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Task tracker: up-next list, open items by area, done log |
+| [`meta/pending-corridors.md`](meta/pending-corridors.md) | Street projects considered for tracking but without data yet (South Broadway first); mirrored in the "Pending corridors" tab of the page's projects table |
 | `meta/status/` | One short status note per working session (newest last); read the latest first |
 | [`docs/EXPANSION_PLAN.md`](docs/EXPANSION_PLAN.md) | Before/after method and project status notes |
 | [`docs/INCIDENTS.md`](docs/INCIDENTS.md) | Incident requirement: the data points (delay, collisions by severity K/A/B/C/O, traveller type, age band, conditions, live incidents), sources and storage design |
@@ -45,7 +46,7 @@ stretch over time** (delays, collisions by severity and by who was involved), de
 |---|---|
 | Site | Live at `https://aviary.herebox.org` (Cloudflare Worker with static assets) and `https://here.github.io/aviary/` (Pages, Source = GitHub Actions). Archive under `/data/`, package at `/datapackage.json`, street definitions at `/corridors/` |
 | also.here alias | The also.here Worker serves Aviary at `/lax/` (verified 2026-12-10). |
-| Sepulveda Blvd | Culver City's Sepulveda Connects appears in the street projects table. Project details are pending (roadmap C16). |
+| Sepulveda Blvd | Culver City's Sepulveda Connects appears in the "Pending corridors" tab of the street projects table, with South Broadway ([`meta/pending-corridors.md`](meta/pending-corridors.md)). Project details are pending (roadmap C16). |
 | Street links | `https://aviary.herebox.org/#<id>` opens the page on that street (`vermont`, `hollywood`, `sunset`, `pico`, `olympic`, `westwood`, `fountain`), ahead of the saved choice, and follows later hash changes. Picking a street rewrites the hash (the address bar is a shareable link); menu links scroll without changing it. Query strings are not used: an old `?street=<id>` link is rewritten to `#<id>` on load. The Silver Lake dashboard's "Sunset Blvd East" page links to `#sunset` (since 2026-11-24). No page element may have an id equal to a street id |
 | Silver Lake NC dashboard | `https://aviary.herebox.org/slnc/` is a pass-through to its GitHub Pages site (`here/lax-slnc-transpo`, 311 requests, transit map, key streets; data refreshed daily by that repo). The Worker's `fetch` handles `/slnc` (redirect) and `/slnc/*` (proxy, 5-minute cache, GET/HEAD only; GitHub Pages redirects such as `/slnc/transit` to `/slnc/transit/` are returned to the browser with `Location` kept under `/slnc/`, never followed inside the Worker, or relative links break) before the static assets; `run_worker_first` in `wrangler.jsonc` lists those paths. Nothing from that site is stored in this repository or in `_site/` |
 | Bus collector | Worker `aviary-vermont-speeds`, every minute: Metro websocket (lines 204, 754, 2, 4) into R2 `raw/` (7-day expiry); Swiftly vehicle positions every minute and trip updates every 15 minutes into `swiftly/` (no expiry). Status: `/api/status`, `/api/swiftly` |

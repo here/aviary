@@ -1,0 +1,9 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S1,,,,0.379,0.246,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S2,21.13,26.1,1.91,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S3,18.34,25.79,1.81,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S4,23.83,25.99,1.32,0.526,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S1,,,,0.379,0.252,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S2,23.61,26.16,1.71,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S3,26.52,26.77,1.25,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S4,27.42,24.46,1.15,0.526,1.0,0.0,1,here_traffic_flow

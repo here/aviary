@@ -1,0 +1,15 @@
+corridor_id,hour_start_utc,hour_start_local,direction,section_id,speed_mph,free_flow_mph,travel_time_min,length_mi,coverage,closed_share,n_snapshots,source
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S1,18.1,21.73,8.2,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S2,16.47,23.24,5.45,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S3,20.43,23.53,4.41,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S4,20.46,23.75,5.98,2.04,0.996,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S5,27.76,29.77,4.26,1.971,0.763,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,S6,24.41,29.9,5.41,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,northbound,corridor,20.79,24.98,33.71,11.682,0.96,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S1,15.83,23.36,9.38,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S2,17.7,24.89,5.07,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S3,23.24,24.12,3.88,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S4,18.2,25.22,6.73,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S5,21.89,28.72,5.4,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,S6,26.5,30.0,4.98,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,southbound,corridor,19.78,25.9,35.43,11.682,1.0,0.0,1,here_traffic_flow

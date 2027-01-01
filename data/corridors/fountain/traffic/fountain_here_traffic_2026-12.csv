@@ -1519,3 +1519,6 @@ fountain,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,westbound,S6,,,,1.016,0.0
 fountain,2027-01-01T01:00:00Z,2026-12-31T17:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2027-01-01T01:00:00Z,2026-12-31T17:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
 fountain,2027-01-01T01:00:00Z,2026-12-31T17:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow
+fountain,2027-01-01T03:00:00Z,2026-12-31T19:00:00-0800,eastbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2027-01-01T03:00:00Z,2026-12-31T19:00:00-0800,westbound,S1,,,,0.542,0.118,0.0,1,here_traffic_flow
+fountain,2027-01-01T03:00:00Z,2026-12-31T19:00:00-0800,westbound,S6,,,,1.016,0.05,0.0,1,here_traffic_flow

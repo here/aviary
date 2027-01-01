@@ -93,3 +93,17 @@ vermont,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,southbound,S3,22.18,23.53,
 vermont,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,southbound,S4,,,,2.04,0.019,0.0,1,here_traffic_flow
 vermont,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,southbound,S5,23.83,28.62,4.96,1.971,1.0,0.0,1,here_traffic_flow
 vermont,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,southbound,S6,28.34,29.97,4.65,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S1,18.4,21.68,8.07,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S2,19.11,23.27,4.7,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S3,19.12,23.53,4.71,1.502,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S4,19.91,23.74,6.15,2.04,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S5,20.75,28.79,5.7,1.971,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,S6,30.35,29.9,4.35,2.199,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,northbound,corridor,20.82,24.85,33.67,11.682,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S1,17.41,23.42,8.53,2.474,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S2,17.43,24.81,5.15,1.496,1.0,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S3,17.48,24.69,5.16,1.502,0.683,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S4,19.42,25.26,6.3,2.04,0.985,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S5,24.31,28.85,4.86,1.971,0.745,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,S6,27.07,30.18,4.87,2.199,0.791,0.0,1,here_traffic_flow
+vermont,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,southbound,corridor,20.1,26.03,34.87,11.682,0.867,0.0,1,here_traffic_flow

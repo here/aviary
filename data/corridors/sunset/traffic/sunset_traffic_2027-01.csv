@@ -153,3 +153,17 @@ sunset,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,westbound,S4,21.85,21.94,2.
 sunset,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,westbound,S5,29.72,29.72,1.79,0.887,1.0,0.0,4,tomtom_traffic_flow
 sunset,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,westbound,S6,18.34,18.9,1.63,0.497,0.759,0.0,4,tomtom_traffic_flow
 sunset,2027-01-01T18:00:00Z,2027-01-01T10:00:00-0800,westbound,corridor,21.94,24.41,14.78,5.407,0.96,0.0,4,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S1,21.67,23.56,2.8,1.01,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S2,24.99,24.99,1.84,0.765,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S3,21.85,24.91,4.13,1.504,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S4,24.19,24.58,1.85,0.744,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S5,27.71,27.71,1.92,0.887,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,S6,16.67,21.12,1.79,0.497,0.925,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,eastbound,corridor,22.66,24.61,14.32,5.407,0.987,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S1,19.7,21.62,3.08,1.01,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S2,17.23,25.16,2.66,0.765,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S3,27.14,27.14,3.33,1.504,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S4,21.98,21.98,2.03,0.744,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S5,29.72,29.72,1.79,0.887,1.0,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,S6,18.76,18.76,1.59,0.497,0.759,0.0,2,tomtom_traffic_flow
+sunset,2027-01-01T19:00:00Z,2027-01-01T11:00:00-0800,westbound,corridor,22.41,24.28,14.48,5.407,0.96,0.0,2,tomtom_traffic_flow

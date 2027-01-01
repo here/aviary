@@ -5,7 +5,7 @@
   "profile": "data-package",
   "version": "0.2.0",
   "created": "2026-11-17T00:00:00Z",
-  "updated": "2027-01-01T07:32:32Z",
+  "updated": "2027-01-01T08:32:22Z",
   "homepage": "https://aviary.herebox.org",
   "keywords": [
     "Los Angeles",
@@ -221,6 +221,84 @@
       "name": "fountain-traffic-2026-12",
       "title": "Fountain Av, La Cienega Bl to Vermont Av (West Hollywood streetscape project: La Cienega Bl to La Brea Av): hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/fountain/traffic/fountain_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "fountain-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "fountain-traffic-2027-01",
+      "title": "Fountain Av, La Cienega Bl to Vermont Av (West Hollywood streetscape project: La Cienega Bl to La Brea Av): hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/fountain/traffic/fountain_traffic_2027-01.csv",
       "format": "csv",
       "group": "fountain-traffic",
       "description": "One file per local month. Collected since November 2026.",
@@ -715,6 +793,84 @@
       "name": "hollywood-traffic-2026-12",
       "title": "Hollywood Bl, Highland Av to Vermont Av: hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/hollywood/traffic/hollywood_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "hollywood-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hollywood-traffic-2027-01",
+      "title": "Hollywood Bl, Highland Av to Vermont Av: hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/hollywood/traffic/hollywood_traffic_2027-01.csv",
       "format": "csv",
       "group": "hollywood-traffic",
       "description": "One file per local month. Collected since November 2026.",
@@ -1921,6 +2077,79 @@
       }
     },
     {
+      "name": "hollywood-observed-2027-01",
+      "title": "Hollywood Bl, Highland Av to Vermont Av: measured hourly speeds from bus GPS (2027-01)",
+      "path": "data/corridors/hollywood/observed/hollywood_observed_2027-01.csv",
+      "format": "csv",
+      "group": "hollywood-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
       "name": "hollywood-sections",
       "title": "Hollywood Bl, Highland Av to Vermont Av: sections",
       "path": "data/corridors/hollywood/sections.csv",
@@ -2156,6 +2385,84 @@
       "name": "olympic-traffic-2026-12",
       "title": "Olympic Bl, Crenshaw Bl to Figueroa St (control for Pico Bl): hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/olympic/traffic/olympic_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "olympic-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "olympic-traffic-2027-01",
+      "title": "Olympic Bl, Crenshaw Bl to Figueroa St (control for Pico Bl): hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/olympic/traffic/olympic_traffic_2027-01.csv",
       "format": "csv",
       "group": "olympic-traffic",
       "description": "One file per local month. Collected since November 2026.",
@@ -3362,6 +3669,79 @@
       }
     },
     {
+      "name": "olympic-observed-2027-01",
+      "title": "Olympic Bl, Crenshaw Bl to Figueroa St (control for Pico Bl): measured hourly speeds from bus GPS (2027-01)",
+      "path": "data/corridors/olympic/observed/olympic_observed_2027-01.csv",
+      "format": "csv",
+      "group": "olympic-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
       "name": "olympic-sections",
       "title": "Olympic Bl, Crenshaw Bl to Figueroa St (control for Pico Bl): sections",
       "path": "data/corridors/olympic/sections.csv",
@@ -3597,6 +3977,84 @@
       "name": "pico-traffic-2026-12",
       "title": "Pico Bl, Crenshaw Bl to Bonnie Brae St: hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/pico/traffic/pico_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "pico-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pico-traffic-2027-01",
+      "title": "Pico Bl, Crenshaw Bl to Bonnie Brae St: hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/pico/traffic/pico_traffic_2027-01.csv",
       "format": "csv",
       "group": "pico-traffic",
       "description": "One file per local month. Collected since November 2026.",
@@ -5113,6 +5571,84 @@
       }
     },
     {
+      "name": "sunset-traffic-2027-01",
+      "title": "Sunset Bl and Cesar Chavez Av, Western Av to New High St: hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/sunset/traffic/sunset_traffic_2027-01.csv",
+      "format": "csv",
+      "group": "sunset-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
       "name": "sunset-incidents",
       "title": "Sunset Bl and Cesar Chavez Av, Western Av to New High St: traffic incidents by section (TomTom)",
       "path": "data/corridors/sunset/incidents/sunset_incidents_2026.csv",
@@ -6244,6 +6780,79 @@
       }
     },
     {
+      "name": "sunset-observed-2027-01",
+      "title": "Sunset Bl and Cesar Chavez Av, Western Av to New High St: measured hourly speeds from bus GPS (2027-01)",
+      "path": "data/corridors/sunset/observed/sunset_observed_2027-01.csv",
+      "format": "csv",
+      "group": "sunset-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
       "name": "sunset-sections",
       "title": "Sunset Bl and Cesar Chavez Av, Western Av to New High St: sections",
       "path": "data/corridors/sunset/sections.csv",
@@ -6802,6 +7411,84 @@
       "name": "vermont-traffic-2026-12",
       "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/vermont/traffic/vermont_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "vermont-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vermont-traffic-2027-01",
+      "title": "Vermont Av, Sunset Bl to Athens Station: hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/vermont/traffic/vermont_traffic_2027-01.csv",
       "format": "csv",
       "group": "vermont-traffic",
       "description": "One file per local month. Collected since November 2026.",
@@ -9048,6 +9735,79 @@
       }
     },
     {
+      "name": "vermont-observed-2027-01",
+      "title": "Vermont Av, Sunset Bl to Athens Station: measured hourly speeds from bus GPS (2027-01)",
+      "path": "data/corridors/vermont/observed/vermont_observed_2027-01.csv",
+      "format": "csv",
+      "group": "vermont-observed",
+      "description": "One file per local month. Measured since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier, matching corridors/<corridor_id>.json."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset, e.g. 2024-05-01T17:00:00-0700."
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "LA Metro bus line, e.g. 204, 754, 2, 4, 180, 217."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "northbound / southbound on Vermont Av; eastbound / westbound on the other corridors."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id (S1, S2, ...); see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "Average speed over the section in miles per hour, stops and signals included."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Average minutes to traverse the section. Corridor rows sum the section averages."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "n_trips",
+            "type": "integer",
+            "description": "Trips contributing in that hour (corridor rows: the fewest on any section)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`gtfs_schedule` = derived from the published timetable; `gtfs_realtime_observed` = measured from bus GPS (LA Metro's public feed and Swiftly, duplicates removed)."
+          },
+          {
+            "name": "feed_version",
+            "type": "string",
+            "description": "Scheduled rows: publication date and commit of the LACMTA/gtfs_bus version used. Empty for measured rows."
+          }
+        ]
+      }
+    },
+    {
       "name": "vermont-sections",
       "title": "Vermont Av, Sunset Bl to Athens Station: sections",
       "path": "data/corridors/vermont/sections.csv",
@@ -9283,6 +10043,84 @@
       "name": "westwood-traffic-2026-12",
       "title": "Westwood Bl, Le Conte Av to the E Line (Westwood/Rancho Park station): hourly general-traffic speeds (TomTom) (2026-12)",
       "path": "data/corridors/westwood/traffic/westwood_traffic_2026-12.csv",
+      "format": "csv",
+      "group": "westwood-traffic",
+      "description": "One file per local month. Collected since November 2026.",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "corridor_id",
+            "type": "string",
+            "description": "Street identifier (`vermont`, or matching corridors/<corridor_id>.json)."
+          },
+          {
+            "name": "hour_start_utc",
+            "type": "datetime",
+            "description": "Start of the hour, UTC (ISO 8601)."
+          },
+          {
+            "name": "hour_start_local",
+            "type": "string",
+            "description": "Start of the hour in America/Los_Angeles with UTC offset."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Direction of travel along the street."
+          },
+          {
+            "name": "section_id",
+            "type": "string",
+            "description": "`corridor` for the whole street, or a section id; see that street's sections file."
+          },
+          {
+            "name": "speed_mph",
+            "type": "number",
+            "description": "General-traffic speed: covered length over summed travel time of the matched road pieces, averaged over the hour's snapshots by travel time."
+          },
+          {
+            "name": "free_flow_mph",
+            "type": "number",
+            "description": "Same, at free-flow speed (TomTom: speed divided by relative speed; HERE: freeFlow)."
+          },
+          {
+            "name": "travel_time_min",
+            "type": "number",
+            "description": "Minutes to traverse the section at speed_mph."
+          },
+          {
+            "name": "length_mi",
+            "type": "number",
+            "description": "Section length in miles."
+          },
+          {
+            "name": "coverage",
+            "type": "number",
+            "description": "Share of the section covered by matched road pieces (mean over snapshots)."
+          },
+          {
+            "name": "closed_share",
+            "type": "number",
+            "description": "Share of covered length reported closed (TomTom: closure or 0 km/h; HERE: traversability closed or jam factor 10)."
+          },
+          {
+            "name": "n_snapshots",
+            "type": "integer",
+            "description": "Snapshots in the hour (TomTom every 15 minutes, HERE every 90 minutes)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "`tomtom_traffic_flow` = TomTom Orbis Maps Traffic API v2 Vector Flow Tiles; `here_traffic_flow` = HERE Traffic API v7 flow (corridor filter, live speeds only: confidence above 0.7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "westwood-traffic-2027-01",
+      "title": "Westwood Bl, Le Conte Av to the E Line (Westwood/Rancho Park station): hourly general-traffic speeds (TomTom) (2027-01)",
+      "path": "data/corridors/westwood/traffic/westwood_traffic_2027-01.csv",
       "format": "csv",
       "group": "westwood-traffic",
       "description": "One file per local month. Collected since November 2026.",

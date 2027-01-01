@@ -1,0 +1,10 @@
+corridor_id,hour_start_utc,hour_start_local,route,direction,section_id,speed_mph,travel_time_min,length_mi,n_trips,source,feed_version
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,northbound,S1,9.83,15.1,2.474,2,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,northbound,S2,11.82,7.6,1.496,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,northbound,S3,12.71,7.09,1.502,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,northbound,S4,13.74,8.91,2.04,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,southbound,S2,13.79,6.51,1.496,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,southbound,S3,12.45,7.24,1.502,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,southbound,S4,10.99,11.14,2.04,2,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,southbound,S5,13.24,8.93,1.971,1,gtfs_realtime_observed,
+vermont,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,204,southbound,S6,10.49,12.58,2.199,2,gtfs_realtime_observed,

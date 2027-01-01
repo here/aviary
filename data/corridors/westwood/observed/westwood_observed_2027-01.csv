@@ -3,3 +3,6 @@ westwood,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,233,northbound,S3,11.04,3
 westwood,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,233,southbound,S1,5.61,4.05,0.379,1,gtfs_realtime_observed,
 westwood,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,233,southbound,S2,14.88,2.71,0.671,1,gtfs_realtime_observed,
 westwood,2027-01-01T08:00:00Z,2027-01-01T00:00:00-0800,233,southbound,S3,9.6,3.45,0.552,1,gtfs_realtime_observed,
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,233,northbound,S2,18.78,2.14,0.671,1,gtfs_realtime_observed,
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,233,northbound,S3,10.4,3.18,0.552,1,gtfs_realtime_observed,
+westwood,2027-01-01T09:00:00Z,2027-01-01T01:00:00-0800,233,southbound,S2,25.17,1.6,0.671,1,gtfs_realtime_observed,

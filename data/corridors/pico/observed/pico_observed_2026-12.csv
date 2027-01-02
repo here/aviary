@@ -4282,7 +4282,7 @@ pico,2026-12-31T23:00:00Z,2026-12-31T15:00:00-0800,30,westbound,S1,13.99,4.24,0.
 pico,2026-12-31T23:00:00Z,2026-12-31T15:00:00-0800,30,westbound,S2,8.35,7.14,0.994,7,gtfs_realtime_observed,
 pico,2026-12-31T23:00:00Z,2026-12-31T15:00:00-0800,30,westbound,S3,5.38,7.41,0.664,7,gtfs_realtime_observed,
 pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,eastbound,S1,7.82,7.59,0.989,7,gtfs_realtime_observed,
-pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,eastbound,S2,7.09,8.41,0.994,7,gtfs_realtime_observed,
+pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,eastbound,S2,7.05,8.46,0.994,7,gtfs_realtime_observed,
 pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,eastbound,S3,7.33,5.44,0.664,6,gtfs_realtime_observed,
 pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,westbound,S1,11.71,5.07,0.989,6,gtfs_realtime_observed,
 pico,2027-01-01T00:00:00Z,2026-12-31T16:00:00-0800,30,westbound,S2,9.48,6.29,0.994,6,gtfs_realtime_observed,

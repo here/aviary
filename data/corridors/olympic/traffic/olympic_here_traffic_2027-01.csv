@@ -159,3 +159,13 @@ olympic,2027-01-02T07:00:00Z,2027-01-01T23:00:00-0800,westbound,S2,23.56,26.91,2
 olympic,2027-01-02T07:00:00Z,2027-01-01T23:00:00-0800,westbound,S3,19.43,25.0,2.34,0.758,0.999,0.0,1,here_traffic_flow
 olympic,2027-01-02T07:00:00Z,2027-01-01T23:00:00-0800,westbound,S4,17.68,23.47,3.2,0.944,1.0,0.0,1,here_traffic_flow
 olympic,2027-01-02T07:00:00Z,2027-01-01T23:00:00-0800,westbound,corridor,21.17,26.33,9.94,3.507,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,eastbound,S1,26.38,29.17,1.84,0.808,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,eastbound,S2,18.88,28.07,3.17,0.997,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,eastbound,S3,19.89,25.13,2.29,0.758,0.999,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,eastbound,S4,22.61,24.51,2.5,0.944,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,eastbound,corridor,21.48,26.59,9.8,3.507,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,westbound,S1,28.57,31.58,1.7,0.808,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,westbound,S2,23.35,27.04,2.56,0.997,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,westbound,S3,25.94,25.06,1.75,0.758,0.999,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,westbound,S4,21.04,23.68,2.69,0.944,1.0,0.0,1,here_traffic_flow
+olympic,2027-01-02T09:00:00Z,2027-01-02T01:00:00-0800,westbound,corridor,24.18,26.46,8.7,3.507,1.0,0.0,1,here_traffic_flow

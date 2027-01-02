@@ -179,3 +179,11 @@ westwood,2027-01-02T18:00:00Z,2027-01-02T10:00:00-0800,southbound,S1,,,,0.379,0.
 westwood,2027-01-02T18:00:00Z,2027-01-02T10:00:00-0800,southbound,S2,18.75,26.61,2.15,0.671,1.0,0.0,1,here_traffic_flow
 westwood,2027-01-02T18:00:00Z,2027-01-02T10:00:00-0800,southbound,S3,22.98,26.77,1.44,0.552,1.0,0.0,1,here_traffic_flow
 westwood,2027-01-02T18:00:00Z,2027-01-02T10:00:00-0800,southbound,S4,21.95,24.46,1.44,0.526,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,northbound,S1,,,,0.379,0.246,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,northbound,S2,16.56,27.45,2.43,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,northbound,S3,17.09,25.92,1.94,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,northbound,S4,18.16,25.99,1.74,0.526,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,southbound,S1,,,,0.379,0.252,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,southbound,S2,18.69,27.01,2.15,0.671,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,southbound,S3,16.64,26.01,1.99,0.552,1.0,0.0,1,here_traffic_flow
+westwood,2027-01-02T19:00:00Z,2027-01-02T11:00:00-0800,southbound,S4,20.81,24.46,1.52,0.526,1.0,0.0,1,here_traffic_flow
